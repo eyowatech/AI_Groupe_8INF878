@@ -1,0 +1,4 @@
+# Optionnel : le cœur d'AUSSI fonctionne avec la seule bibliothèque standard.
+numpy>=1.24        # composante neuronale (MLP d'intentions)
+openpyxl>=3.1      # module Excel
+matplotlib>=3.7    # figures des expériences

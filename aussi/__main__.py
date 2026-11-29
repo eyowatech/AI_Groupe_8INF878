@@ -14,6 +14,13 @@
     experiences-jeux                 expériences du rapport -> resultats/tp2/
     jeux | outils-jeux               catalogue / outils LLM des jeux (JSON)
 
+  Agent (projet final) :
+    chat                             conversation en langage naturel dans le terminal
+    demander "phrase"                une seule demande (--json pour la réponse complète)
+    evaluer [--llm]                  évaluation + ablation de l'orchestrateur -> resultats/projet/
+    entrainer-nlu                    réentraîner le MLP d'intentions
+    experiences-projet               évaluation + courbes RL + figures -> resultats/projet/
+
 Exemples :
     python -m aussi solve labyrinthe --preset complexe -s astar -m graph
     python -m aussi solve navigation --param start=Alma --param goal=Sherbrooke
@@ -25,6 +32,8 @@ Exemples :
     python -m aussi decider puissance4 --coups "4 4 3 3" -a mcts:sims=20000
     python -m aussi tournoi puissance4 -a minimax:temps=0.5 -b mcts:temps=0.5 -n 10
     python -m aussi jouer nim --param piles="3 4 5" -1 humain -2 minimax:temps=2
+    python -m aussi demander "trouve le chemin le plus court de Chicoutimi à Gaspé"
+    python -m aussi chat
 """
 
 from __future__ import annotations
@@ -103,6 +112,19 @@ def main(argv=None):
     sub.add_parser("jeux")
     sub.add_parser("outils-jeux")
 
+    c = sub.add_parser("chat", help="assistant conversationnel dans le terminal")
+    c.add_argument("--utilisateur", default="defaut")
+    c.add_argument("--trace", action="store_true", help="affiche le raisonnement de chaque réponse")
+    d = sub.add_parser("demander", help="une demande en langage naturel")
+    d.add_argument("message")
+    d.add_argument("--json", action="store_true")
+    ev = sub.add_parser("evaluer", help="évaluation de l'orchestrateur")
+    ev.add_argument("--llm", action="store_true", help="inclure la configuration avec LLM (AUSSI_LLM)")
+    ev.add_argument("--out", default="resultats/projet")
+    sub.add_parser("entrainer-nlu", help="réentraîner le MLP d'intentions")
+    xp = sub.add_parser("experiences-projet", help="toutes les expériences du projet final")
+    xp.add_argument("--out", default="resultats/projet")
+
     args = ap.parse_args(argv)
     cmd = args.cmd or "web"
 
@@ -159,6 +181,27 @@ def main(argv=None):
         print(json.dumps(game_api.catalog(), ensure_ascii=False, indent=2))
     elif cmd == "outils-jeux":
         print(json.dumps(game_api.tool_definitions(), ensure_ascii=False, indent=2))
+    elif cmd == "chat":
+        from .agent.cli import repl
+        repl(args.utilisateur, args.trace)
+    elif cmd == "demander":
+        from .agent.orchestrator import default
+        res = default().handle(args.message, "cli")
+        if args.json:
+            print(json.dumps(res, ensure_ascii=False, indent=2, default=str))
+        else:
+            from .agent.cli import show
+            show(res, trace=False)
+    elif cmd == "evaluer":
+        from .agent.evaluation import main as run
+        run(llm=args.llm, out_dir=args.out)
+    elif cmd == "entrainer-nlu":
+        from .agent import nlu_neural
+        m = nlu_neural.train()
+        print({k: v for k, v in m.info.items() if k != "pertes"})
+    elif cmd == "experiences-projet":
+        from .agent.experiments import main as run
+        run(args.out)
     elif cmd == "catalog":
         print(json.dumps(api.catalog(), ensure_ascii=False, indent=2))
     elif cmd == "tools":

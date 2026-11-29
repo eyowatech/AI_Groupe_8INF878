@@ -1,3 +1,36 @@
+[project]
+name = "aussi"
+version = "4.0.0"
+description = "AUSSI — Agent Universel de Support Super Intelligent : orchestrateur neurosymbolique (recherche, jeux, apprentissage, Excel, RAG, mémoire)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Usage académique — UQAC 8INF878" }
+authors = [
+  { name = "Doriane Sidibé" }, { name = "Germain Kanyinda Kalonji" },
+  { name = "Astride Melvin Fokam Ninyim" }, { name = "Lionnel Cedric Nana Leunkeu" },
+]
+# Le cœur (recherche, jeux, orchestrateur symbolique, RAG, mémoire) n'a AUCUNE dépendance.
+dependencies = []
+
+[project.optional-dependencies]
+neuronal = ["numpy>=1.24"]          # MLP d'intentions (sinon : règles seules, dégradation contrôlée)
+excel = ["openpyxl>=3.1"]           # module Excel
+figures = ["matplotlib>=3.7"]       # figures des expériences
+complet = ["numpy>=1.24", "openpyxl>=3.1", "matplotlib>=3.7"]
+
+[project.scripts]
+aussi = "aussi.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["aussi*"]
+
+[tool.setuptools.package-data]
+aussi = ["web/*.html"]
+
 [tool.isort]
 profile = "black"
 line_length = 88

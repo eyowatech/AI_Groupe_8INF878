@@ -38,9 +38,11 @@ def parse_side(text: str) -> tuple[Fraction, Fraction]:
     t = re.sub(r"(?<=[^+\-])-", "+-", t)
     a = b = Fraction(0)
     for term in filter(None, t.split("+")):
-        if term.endswith("x"):
-            coef = term[:-1]
-            a += Fraction(1 if coef in ("", "+") else -1 if coef == "-" else Fraction(coef))
+        m = re.fullmatch(r"([+-]?[\d.]*(?:/\d+)?)x(?:/(\d+))?", term)       # 3x, -x, 3/2x, x/4, 3x/2
+        if m:
+            coef = m.group(1)
+            c = Fraction(1 if coef in ("", "+") else -1 if coef == "-" else Fraction(coef))
+            a += c / int(m.group(2)) if m.group(2) else c
         else:
             b += Fraction(term)
     return a, b

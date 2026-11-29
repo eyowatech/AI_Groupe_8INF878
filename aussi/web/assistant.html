@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUSSI — Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6fb; --bg2: #eef1f8; --panel: #ffffff; --panel2: #f7f8fc; --ink: #0f172a; --ink2: #334155; --muted: #64748b;
+  --line: #e2e8f0; --line2: #cbd5e1; --accent: #4f46e5; --accent2: #06b6d4; --accent-soft: #eef2ff;
+  --ok: #16a34a; --ok-soft: #dcfce7; --warn: #d97706; --warn-soft: #fef3c7; --ko: #dc2626; --ko-soft: #fee2e2;
+  --neural: #a855f7; --neural-soft: #f3e8ff; --symb: #0891b2; --symb-soft: #cffafe;
+  --shadow: 0 1px 2px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.06);
+  --grad: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #06b6d4 100%);
+  --wall: #1e293b; --floor: #f1f5f9; --grass: #bbf7d0; --water: #bae6fd; --mountain: #e7d3bd; --portal: #c084fc;
+  --c4-board: #1d4ed8; --c4-x: #ef4444; --c4-o: #facc15; --oth: #15803d;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #070b16; --bg2: #0b1120; --panel: #0f172a; --panel2: #131c31; --ink: #e2e8f0; --ink2: #cbd5e1; --muted: #8b9ab3;
+  --line: #1e293b; --line2: #334155; --accent: #818cf8; --accent2: #22d3ee; --accent-soft: #1e1b4b;
+  --ok: #4ade80; --ok-soft: #052e16; --warn: #fbbf24; --warn-soft: #3a2a05; --ko: #f87171; --ko-soft: #3b0a0a;
+  --neural: #c084fc; --neural-soft: #2e1065; --symb: #22d3ee; --symb-soft: #083344;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+  --wall: #020617; --floor: #1e293b; --grass: #14532d; --water: #0c4a6e; --mountain: #57442f; --portal: #7e22ce;
+  --c4-board: #1e3a8a; --oth: #14532d;
+}}
+:root[data-theme="dark"] {
+  --bg: #070b16; --bg2: #0b1120; --panel: #0f172a; --panel2: #131c31; --ink: #e2e8f0; --ink2: #cbd5e1; --muted: #8b9ab3;
+  --line: #1e293b; --line2: #334155; --accent: #818cf8; --accent2: #22d3ee; --accent-soft: #1e1b4b;
+  --ok: #4ade80; --ok-soft: #052e16; --warn: #fbbf24; --warn-soft: #3a2a05; --ko: #f87171; --ko-soft: #3b0a0a;
+  --neural: #c084fc; --neural-soft: #2e1065; --symb: #22d3ee; --symb-soft: #083344;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+  --wall: #020617; --floor: #1e293b; --grass: #14532d; --water: #0c4a6e; --mountain: #57442f; --portal: #7e22ce;
+  --c4-board: #1e3a8a; --oth: #14532d;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+       -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
+code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+.app { display: grid; grid-template-columns: 272px 1fr auto; height: 100vh; }
+.nav { display: grid; gap: 2px; padding: 0 12px; }
+.navitem { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 10px; background: none;
+           color: var(--ink2); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; text-align: left; }
+.navitem i { font-style: normal; width: 22px; text-align: center; }
+.navitem:hover { background: var(--panel2); }
+.navitem.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.history { flex: 1; overflow: auto; padding: 0 12px 10px; display: grid; align-content: start; gap: 1px; }
+.hitem { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px; cursor: pointer; color: var(--ink2); font-size: 13px; }
+.hitem:hover { background: var(--panel2); }
+.hitem.on { background: var(--panel2); color: var(--ink); font-weight: 600; }
+.hitem span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hitem small { color: var(--muted); font-size: 11px; }
+.hitem button { display: none; border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0 2px; }
+.hitem:hover button { display: block; } .hitem:hover small { display: none; }
+.hempty { color: var(--muted); font-size: 12.5px; padding: 6px 10px; }
+.profile { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line); }
+.pav { width: 36px; height: 36px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 13px; flex: none; }
+.pinfo { flex: 1; min-width: 0; } .pinfo b { display: block; font-size: 13.5px; } .pinfo small { color: var(--muted); font-size: 11.5px; }
+.online { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.online i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
+.tbtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink2); height: 36px; padding: 0 12px; border-radius: 10px; display: inline-flex;
+        align-items: center; gap: 7px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; }
+.tbtn:hover { border-color: var(--accent); color: var(--accent); }
+.tbtn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.attach { width: 38px; height: 42px; display: grid; place-items: center; cursor: pointer; color: var(--muted); font-size: 18px; border-radius: 10px; }
+.attach:hover { background: var(--panel2); }
+.msgact { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+.msgact button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; padding: 4px 8px; border-radius: 7px; cursor: pointer; }
+.msgact button:hover { background: var(--panel2); color: var(--accent); }
+.msgact small { color: var(--muted); font-size: 11.5px; margin-left: 4px; }
+.modal { position: fixed; inset: 0; background: rgba(15,23,42,.45); display: grid; place-items: center; z-index: 20; padding: 16px; }
+.modal[hidden] { display: none !important; }
+.dialog { background: var(--panel); border-radius: 18px; padding: 20px; width: min(560px, 100%); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.dlg-h { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+.dlg-h .sp { flex: 1; }
+.side > .sec-title { margin: 20px 22px 6px; }
+.dlg-sub { color: var(--muted); font-size: 13px; margin: 6px 0 14px; }
+.fm-list { display: grid; gap: 8px; }
+.fm-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.fm-row b { flex: 1; font-size: 14px; }
+.fm-row button { border: 1px solid var(--line2); background: var(--panel); color: var(--ink2); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 12.5px; cursor: pointer; }
+.fm-row button:hover { border-color: var(--accent); color: var(--accent); }
+.rail { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 0; }
+.rail .logo { width: 40px; height: 40px; margin-bottom: 8px; }
+.rail .sp { flex: 1; }
+.railbtn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid transparent; background: none; color: var(--muted);
+           display: grid; place-items: center; font-size: 18px; cursor: pointer; text-decoration: none; }
+.railbtn:hover { background: var(--accent-soft); color: var(--accent); }
+
+/* ---------- barre latérale ---------- */
+.side { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 20px 18px 14px; }
+.logo { width: 40px; height: 40px; border-radius: 12px; background: var(--grad); display: grid; place-items: center;
+        box-shadow: 0 6px 20px rgba(99,102,241,.45); color: #fff; font-weight: 800; font-size: 18px; letter-spacing: -.5px; }
+.brand h1 { margin: 0; font-size: 19px; letter-spacing: .3px; }
+.brand small { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.3; }
+.newchat { margin: 4px 16px 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line2); background: var(--panel2);
+           color: var(--ink); font-weight: 600; display: flex; gap: 8px; align-items: center; justify-content: center; }
+.newchat:hover { border-color: var(--accent); color: var(--accent); }
+.side-scroll { overflow: auto; padding: 0 12px 12px; flex: 1; }
+.sec-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin: 16px 6px 8px; font-weight: 700; }
+.module { border-radius: 10px; margin-bottom: 4px; }
+.module > button { width: 100%; text-align: left; background: none; border: 0; color: var(--ink); padding: 8px 10px; border-radius: 10px;
+                   display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.module > button:hover { background: var(--panel2); }
+.module .ico { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 15px; flex: none; }
+.module .ex { display: none; padding: 2px 6px 8px 48px; }
+.module.open .ex { display: block; }
+.module .ex button { display: block; width: 100%; text-align: left; background: none; border: 0; color: var(--muted); padding: 4px 6px;
+                     border-radius: 6px; font-size: 12.5px; }
+.module .ex button:hover { color: var(--accent); background: var(--accent-soft); }
+.status-list { display: grid; gap: 6px; padding: 0 4px; }
+.status { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink2); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+.dot.on { background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
+.dot.off { background: var(--line2); }
+.status small { color: var(--muted); margin-left: auto; font-size: 11px; }
+.side-foot { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+.side-foot a { color: var(--muted); }
+.upload { margin: 6px 4px 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.filechip { font-size: 11.5px; padding: 3px 8px; border-radius: 99px; background: var(--panel2); border: 1px solid var(--line); color: var(--ink2); cursor: pointer; }
+.filechip:hover { border-color: var(--accent); }
+
+/* ---------- conversation ---------- */
+.chat { display: flex; flex-direction: column; min-width: 0; min-height: 0; background:
+        radial-gradient(1200px 600px at 70% -10%, rgba(99,102,241,.08), transparent 60%),
+        radial-gradient(800px 500px at 0% 110%, rgba(6,182,212,.06), transparent 60%), var(--bg); }
+.topbar { height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 22px; border-bottom: 1px solid var(--line);
+          background: color-mix(in srgb, var(--panel) 80%, transparent); backdrop-filter: blur(10px); }
+.topbar h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.pill { font-size: 11.5px; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.topbar .sp { flex: 1; }
+.iconbtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink2); height: 36px; width: 40px; padding: 0; justify-content: center; border-radius: 10px;
+           display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+.iconbtn:hover { border-color: var(--accent); color: var(--accent); }
+.iconbtn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.thread { position: relative; flex: 1; overflow-y: auto; padding: 26px 0 30px; scroll-behavior: smooth; }
+.inner { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+.msg { display: flex; gap: 14px; margin: 0 0 24px; animation: rise .35s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.msg.user { justify-content: flex-end; }
+.msg.user .bubble { background: var(--grad); color: #fff; border-radius: 18px 18px 4px 18px; padding: 10px 16px; max-width: 75%;
+                    box-shadow: 0 8px 24px rgba(79,70,229,.25); white-space: pre-wrap; }
+.avatar { width: 34px; height: 34px; border-radius: 11px; background: var(--grad); flex: none; display: grid; place-items: center;
+          color: #fff; font-weight: 800; font-size: 13px; box-shadow: 0 4px 14px rgba(99,102,241,.35); }
+.body { flex: 1; min-width: 0; }
+.text { background: var(--panel); border: 1px solid var(--line); padding: 12px 16px; border-radius: 4px 18px 18px 18px;
+        box-shadow: var(--shadow); color: var(--ink); }
+.text p { margin: 0 0 6px; } .text p:last-child { margin: 0; }
+.text strong { color: var(--ink); font-weight: 700; }
+.text em { color: var(--muted); }
+.cite { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 6px; font-size: 10.5px;
+        font-weight: 700; background: var(--accent-soft); color: var(--accent); vertical-align: 2px; margin: 0 1px; }
+.meta-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.tag { font-size: 11.5px; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+       display: inline-flex; align-items: center; gap: 5px; }
+.tag.neural { color: var(--neural); border-color: color-mix(in srgb, var(--neural) 35%, transparent); background: var(--neural-soft); }
+.tag.symb { color: var(--symb); border-color: color-mix(in srgb, var(--symb) 35%, transparent); background: var(--symb-soft); }
+.tag.ok { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+.tag.warn { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+.tag.ko { color: var(--ko); background: var(--ko-soft); border-color: transparent; }
+.linkbtn { background: none; border: 0; color: var(--accent); font-size: 12px; font-weight: 600; padding: 2px 4px; }
+.sugg { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.chip { border: 1px solid var(--line2); background: var(--panel); color: var(--ink2); padding: 6px 12px; border-radius: 99px; font-size: 12.5px; }
+.chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.chip.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ---------- cartes ---------- */
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; margin-top: 10px; box-shadow: var(--shadow); overflow: hidden; }
+.card-h { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--panel2); }
+.card-h b { font-size: 13.5px; }
+.card-h .sp { flex: 1; }
+.card-b { padding: 14px 16px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.kpi { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; background: var(--panel2); }
+.kpi b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; letter-spacing: -.3px; }
+.kpi span { font-size: 11.5px; color: var(--muted); }
+.viz { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr); gap: 14px; align-items: start; }
+.viz.wide { grid-template-columns: 1fr; }
+.viz.wide .steps { max-height: 220px; }
+@media (max-width: 860px) { .viz { grid-template-columns: 1fr; } }
+.stage { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: grid; place-items: center; min-height: 120px; overflow: auto; }
+.steps { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; font-size: 12.5px; }
+.steps li { padding: 6px 10px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; cursor: pointer; }
+.steps li:last-child { border-bottom: 0; }
+.steps li .n { color: var(--muted); width: 22px; flex: none; font-variant-numeric: tabular-nums; }
+.steps li .g { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.steps li.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.player { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.player input[type=range] { flex: 1; accent-color: var(--accent); }
+.player button { width: 34px; height: 30px; border-radius: 8px; border: 1px solid var(--line2); background: var(--panel); color: var(--ink); }
+.player span { font-size: 12px; color: var(--muted); min-width: 70px; text-align: right; font-variant-numeric: tabular-nums; }
+table.t { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.t th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.t td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.t tr.best td { background: var(--ok-soft); }
+.t td.r, .t th.r { text-align: right; }
+.scroll { overflow-x: auto; }
+.bars { display: grid; gap: 6px; }
+.bar { display: grid; grid-template-columns: 140px 1fr 70px; gap: 10px; align-items: center; font-size: 12px; }
+.bar .track { height: 10px; background: var(--panel2); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
+.bar .fill { height: 100%; background: var(--grad); border-radius: 99px; transition: width .6s ease; }
+.bar .fill.ok { background: var(--ok); } .bar .fill.bad { background: var(--warn); } .bar .fill.neural { background: var(--neural); } .bar .fill.symb { background: var(--symb); }
+.bar .v { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.big { font-size: 30px; font-weight: 800; letter-spacing: -1px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.verdict { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; padding: 6px 12px; border-radius: 10px; }
+.dl { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 13px; }
+.dl:hover { filter: brightness(1.08); }
+pre.board { margin: 0; font-size: 13px; line-height: 1.35; }
+
+/* plateaux de jeu */
+.ttt { display: grid; gap: 8px; width: min(100%, 330px); }
+.ttt button { aspect-ratio: 1; border-radius: 14px; border: 1px solid var(--line2); background: var(--panel); font-size: 34px; font-weight: 800;
+              color: var(--ink); transition: transform .12s, background .2s; }
+.ttt button:hover:not(:disabled) { background: var(--accent-soft); transform: translateY(-2px); }
+.ttt button.X { color: var(--accent); } .ttt button.O { color: var(--accent2); }
+.ttt button.hl { box-shadow: 0 0 0 3px var(--warn) inset; }
+.c4 { background: var(--c4-board); padding: 10px; border-radius: 16px; display: grid; gap: 6px; width: min(100%, 470px); box-shadow: inset 0 -6px 0 rgba(0,0,0,.2); }
+.c4 .cell { aspect-ratio: 1; border-radius: 50%; background: var(--bg); box-shadow: inset 0 3px 6px rgba(0,0,0,.35); transition: background .25s; }
+.c4 .cell.X { background: radial-gradient(circle at 35% 35%, #fca5a5, var(--c4-x) 60%); }
+.c4 .cell.O { background: radial-gradient(circle at 35% 35%, #fef08a, var(--c4-o) 60%); }
+.c4 .cell.hl { outline: 3px solid #fff; outline-offset: -3px; }
+.c4 .colbtn { border: 0; background: rgba(255,255,255,.12); color: #fff; border-radius: 8px; font-weight: 700; height: 26px; }
+.c4 .colbtn:hover:not(:disabled) { background: rgba(255,255,255,.3); }
+.oth { background: var(--oth); padding: 8px; border-radius: 12px; display: grid; gap: 3px; width: min(100%, 420px); }
+.oth .cell { aspect-ratio: 1; background: color-mix(in srgb, var(--oth) 80%, #fff 8%); border-radius: 4px; display: grid; place-items: center; border: 0; padding: 0; }
+.oth .disc { width: 80%; height: 80%; border-radius: 50%; transition: background .3s; }
+.oth .disc.N { background: radial-gradient(circle at 35% 35%, #475569, #020617 70%); }
+.oth .disc.B { background: radial-gradient(circle at 35% 35%, #fff, #cbd5e1 70%); }
+.oth .legal { width: 26%; height: 26%; border-radius: 50%; background: rgba(255,255,255,.35); }
+.oth .cell.hl { box-shadow: inset 0 0 0 3px var(--warn); }
+.nim { display: grid; gap: 10px; width: 100%; }
+.pile { display: flex; align-items: center; gap: 6px; }
+.pile .lbl { width: 54px; font-size: 12px; color: var(--muted); }
+.stick { width: 12px; height: 40px; border-radius: 6px; background: linear-gradient(#fbbf24, #b45309); border: 0; padding: 0; transition: transform .15s; }
+.stick:hover:not(:disabled) { transform: translateY(-4px); filter: brightness(1.1); }
+.stick.take { opacity: .35; }
+
+/* trace neurosymbolique */
+.trace { margin-top: 10px; border: 1px dashed var(--line2); border-radius: 14px; padding: 12px 14px; background: color-mix(in srgb, var(--panel) 70%, transparent); display: none; }
+.trace.open { display: block; animation: rise .25s ease both; }
+.pipeline { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; margin-bottom: 12px; }
+.pstep { flex: 1 1 120px; padding: 8px 10px; border: 1px solid var(--line); background: var(--panel); position: relative; font-size: 12px; min-width: 0; }
+.pstep:first-child { border-radius: 10px 0 0 10px; } .pstep:last-child { border-radius: 0 10px 10px 0; }
+.pstep b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--accent); }
+.pstep .d { color: var(--ink2); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.pstep .ms { position: absolute; top: 7px; right: 8px; color: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.ns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+@media (max-width: 860px) { .ns { grid-template-columns: 1fr; } }
+.nsbox { border-radius: 12px; padding: 10px 12px; border: 1px solid var(--line); background: var(--panel); font-size: 12.5px; }
+.nsbox h5 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+.nsbox.n h5 { color: var(--neural); } .nsbox.s h5 { color: var(--symb); } .nsbox.f h5 { color: var(--accent); }
+.nsbox .bar { grid-template-columns: 110px 1fr 40px; }
+.ev { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.ev span { font-size: 11px; padding: 2px 7px; border-radius: 6px; background: var(--symb-soft); color: var(--symb); }
+.gauge { height: 8px; border-radius: 99px; background: var(--panel2); overflow: hidden; margin: 6px 0; border: 1px solid var(--line); }
+.gauge i { display: block; height: 100%; background: var(--grad); }
+
+/* composer */
+.composer { padding: 14px 24px 18px; background: linear-gradient(transparent, var(--bg) 30%); }
+.box { max-width: 892px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line2); border-radius: 18px; box-shadow: var(--shadow);
+       display: flex; align-items: flex-end; gap: 10px; padding: 8px 8px 8px 16px; transition: border-color .2s, box-shadow .2s; }
+.box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent), var(--shadow); }
+.box textarea { flex: 1; border: 0; outline: 0; resize: none; background: transparent; color: var(--ink); font: inherit; padding: 8px 0; max-height: 160px; }
+.send { width: 42px; height: 42px; border-radius: 13px; border: 0; background: var(--grad); color: #fff; font-size: 18px; box-shadow: 0 6px 18px rgba(79,70,229,.4); }
+.send:disabled { opacity: .5; }
+.attach { width: 38px; height: 42px; border: 0; background: none; color: var(--muted); font-size: 18px; }
+.hint { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+.typing { display: inline-flex; gap: 5px; padding: 14px 16px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: blink 1.2s infinite ease-in-out; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .2; transform: scale(.8); } 40% { opacity: 1; transform: none; } }
+
+/* accueil */
+.hero { text-align: center; padding: 28px 0 10px; }
+.hero .logo { width: 64px; height: 64px; border-radius: 20px; font-size: 26px; margin: 0 auto 16px; }
+.hero h2 { font-size: 32px; letter-spacing: -1px; margin: 0 0 6px; }
+.hero h2 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { color: var(--muted); max-width: 620px; margin: 0 auto; }
+.archi { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 22px 0 6px; font-size: 12px; }
+.archi .node { padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); font-weight: 600; }
+.archi .node.n { color: var(--neural); background: var(--neural-soft); border-color: transparent; }
+.archi .node.s { color: var(--symb); background: var(--symb-soft); border-color: transparent; }
+.archi .node.f { color: #fff; background: var(--grad); border-color: transparent; }
+.archi .arrow { color: var(--muted); }
+.grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+@media (max-width: 900px) { .grid6 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .grid6 { grid-template-columns: 1fr; } }
+.cap { text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: var(--shadow);
+       transition: transform .15s, border-color .15s; }
+.cap:hover { transform: translateY(-3px); border-color: var(--accent); }
+.cap.feat { cursor: pointer; font: inherit; color: var(--ink); }
+.cap.feat .try { display: block; font-size: 12px; color: var(--accent); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cap .ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; margin-bottom: 8px; }
+.cap b { display: block; margin-bottom: 2px; }
+.cap small { color: var(--muted); display: block; margin-bottom: 8px; font-size: 12px; }
+.cap button { display: block; width: 100%; text-align: left; border: 0; background: var(--panel2); color: var(--ink2); font-size: 12px;
+              padding: 6px 9px; border-radius: 8px; margin-top: 5px; }
+.cap button:hover { background: var(--accent-soft); color: var(--accent); }
+
+/* observabilité */
+.obs { width: 0; overflow: hidden; background: var(--panel); border-left: 1px solid var(--line); transition: width .25s ease; }
+.obs.open { width: 360px; }
+.obs-in { width: 360px; height: 100vh; overflow: auto; padding: 18px; }
+.obs h3 { margin: 0 0 4px; font-size: 15px; }
+.obs .k2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.obs .bar { grid-template-columns: 120px 1fr 34px; }
+.log { font-size: 11.5px; }
+.log div { padding: 6px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 4px; }
+.log .m { color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.log .x { color: var(--muted); font-size: 10.5px; grid-column: 1 / -1; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px;
+         font-size: 13px; box-shadow: var(--shadow); opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 10; }
+.toast.on { opacity: 1; }
+.mobile-only { display: none !important; }
+@media (max-width: 900px) { .app { grid-template-columns: 1fr; } .side { display: none; } .mobile-only { display: inline-flex !important; }
+  .side.open { display: flex; position: fixed; left: 0; top: 0; bottom: 0; width: 280px; z-index: 15; box-shadow: 0 0 40px rgba(0,0,0,.3); }
+  .tbtn span, .online { display: none; }
+  .obs { position: fixed; right: 0; top: 0; height: 100vh; z-index: 5; } .obs.open { position: fixed; right: 0; top: 0; z-index: 5; } }
+.still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
+svg text { font-family: Inter, system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand"><div class="logo">A</div><div><h1>AUSSI</h1><small>Assistant IA neurosymbolique</small></div></div>
+    <button class="newchat" id="newchat"><span>＋</span> Nouvelle conversation</button>
+    <nav class="nav" aria-label="Navigation">
+      <button class="navitem active" id="nav-chat"><i>💬</i>Assistant</button>
+      <button class="navitem" id="nav-files"><i>📁</i>Fichiers Excel</button>
+      <button class="navitem" id="nav-obs"><i>📈</i>Observabilité</button>
+      <a class="navitem" href="/aide"><i>❔</i>Aide et exemples</a>
+    </nav>
+    <div class="sec-title">Conversations récentes</div>
+    <div class="history" id="history"></div>
+    <div class="profile">
+      <div class="pav" id="pav">?</div>
+      <div class="pinfo"><b id="pname">Invité</b><small>Mémoire locale · privée</small></div>
+      <button class="iconbtn" id="themebtn" title="Thème clair / sombre">◐</button>
+    </div>
+  </aside>
+
+  <section class="chat">
+    <div class="topbar">
+      <button class="iconbtn mobile-only" id="menubtn" title="Menu">☰</button>
+      <h2 id="convtitle">Nouvelle conversation</h2><span class="online"><i></i>En ligne</span><span class="pill" id="userpill" hidden></span>
+      <div class="sp"></div>
+      <button class="tbtn" id="tracebtn" aria-pressed="false" title="Afficher le raisonnement de chaque réponse">🧠 <span>Raisonnement</span></button>
+      <button class="tbtn" id="obsbtn" aria-pressed="false" title="Tableau d'observabilité">📈 <span>Observabilité</span></button>
+      <a class="tbtn" href="/aide" title="Aide">❔ <span>Aide</span></a>
+    </div>
+    <div class="thread" id="thread"><div class="inner" id="inner"></div></div>
+    <div class="composer">
+      <div class="box">
+        <label class="attach" title="Joindre un classeur Excel (.xlsx)">📎<input type="file" id="upfile" accept=".xlsx" hidden></label>
+        <textarea id="input" rows="1" placeholder="Demande à AUSSI… par exemple « trouve le chemin le plus court de Chicoutimi à Gaspé »"></textarea>
+        <button class="send" id="send" title="Envoyer">➤</button>
+      </div>
+      <div class="hint">AUSSI vérifie chaque paramètre avant d'agir · <b>Entrée</b> pour envoyer · <b>Maj + Entrée</b> pour une nouvelle ligne</div>
+    </div>
+  </section>
+
+  <aside class="obs" id="obs"><div class="obs-in" id="obsin"></div></aside>
+</div>
+<div class="modal" id="filesmodal" hidden>
+  <div class="dialog" role="dialog" aria-labelledby="fm-title">
+    <div class="dlg-h"><b id="fm-title">📁 Fichiers Excel</b><span class="sp"></span><button class="iconbtn" id="fm-close" title="Fermer">✕</button></div>
+    <p class="dlg-sub">Classeurs disponibles pour AUSSI. Les résultats sont enregistrés dans une copie, jamais dans l'original.</p>
+    <div id="fm-list" class="fm-list"></div>
+    <label class="dl" style="cursor:pointer;margin-top:14px">⬆ Déposer un classeur .xlsx<input type="file" id="upfile2" accept=".xlsx" hidden></label>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "html") e.innerHTML = v; else if (k === "style") e.style.cssText = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return e;
+};
+const SVGNS = "http://www.w3.org/2000/svg";
+const sv = (tag, attrs = {}, ...kids) => { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); kids.flat().forEach(k => k && e.append(k.nodeType ? k : document.createTextNode(k))); return e; };
+const fmt = (x, d = 1) => x === null || x === undefined ? "—" : typeof x === "number" ? (Number.isInteger(x) ? x.toLocaleString("fr-CA") : x.toLocaleString("fr-CA", { maximumFractionDigits: d })) : String(x);
+const ms = s => s < 1 ? (s * 1000).toFixed(s < 0.01 ? 2 : 1) + " ms" : s.toFixed(2) + " s";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|\s)_(.+?)_(?=\s|$)/g, "$1<em>$2</em>")
+  .replace(/\[(\d)\]/g, '<span class="cite">$1</span>').split(/\n\n/).map(p => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+let SESSION = store.get("aussi.session", null) || ("web-" + Math.random().toString(36).slice(2, 9));
+store.set("aussi.session", SESSION);
+let showTrace = store.get("aussi.trace", false);
+let busy = false;
+let latestBoard = null;
+
+
+// ---------------------------------------------------------------- UI de base
+const FEATURES = [
+  { ico: "🧭", color: "#4f46e5", t: "Recherche de solutions", d: "Itinéraires, labyrinthes, taquin, équations, Tours de Hanoï", q: "Trouve le chemin le plus court de Chicoutimi à Gaspé" },
+  { ico: "🎮", color: "#e11d48", t: "Jeux contre l'IA", d: "Morpion, Puissance 4, Nim, Othello — Minimax ou MCTS", q: "Joue au Puissance 4 contre moi" },
+  { ico: "🧠", color: "#a855f7", t: "Apprentissage", d: "Un agent apprend à jouer seul par renforcement", q: "Entraîne l'agent Q-learning au morpion" },
+  { ico: "📊", color: "#16a34a", t: "Fichiers Excel", d: "Analyser, calculer, enrichir et exporter un classeur", q: "Calcule les itinéraires du fichier livraisons.xlsx" },
+  { ico: "📚", color: "#0891b2", t: "Questions de cours", d: "Réponses tirées du cours, avec leurs sources", q: "Qu'est-ce que l'élagage alpha-bêta ?" },
+  { ico: "⚖️", color: "#d97706", t: "Comparer et vérifier", d: "Stratégies de recherche, heuristiques admissibles", q: "Compare les stratégies sur le taquin moyen" },
+];
+let USER = null;
+function welcome() {
+  const inner = $("#inner");
+  inner.innerHTML = "";
+  $("#convtitle").textContent = "Nouvelle conversation";
+  inner.append(el("div", { class: "hero" },
+    el("div", { class: "logo" }, "A"),
+    el("h2", { html: `Bonjour${USER ? ", " + esc(USER) : ""} 👋<br><span>Comment puis-je t'aider ?</span>` }),
+    el("p", {}, "Pose ta question en français : AUSSI choisit le bon module, vérifie les paramètres et t'explique le résultat."),
+    el("div", { class: "grid6" }, FEATURES.map(f => el("button", { class: "cap feat", onclick: () => send(f.q) },
+      el("div", { class: "ico", style: `background:${f.color}1f;color:${f.color}` }, f.ico),
+      el("b", {}, f.t), el("small", {}, f.d), el("span", { class: "try" }, "« " + f.q + " » →")))),
+    el("p", { style: "margin-top:22px;font-size:13px" }, el("a", { href: "/aide", style: "color:var(--accent);font-weight:600" }, "Voir toutes les possibilités dans l'aide →"))));
+}
+
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2600); }
+function scrollDown() { const th = $("#thread"); requestAnimationFrame(() => th.scrollTop = th.scrollHeight); }
+
+// ---------------------------------------------------------------- messages
+function addUser(text) {
+  $("#inner").append(el("div", { class: "msg user" }, el("div", { class: "bubble" }, text)));
+  scrollDown();
+}
+function addTyping() {
+  const m = el("div", { class: "msg" }, el("div", { class: "avatar" }, "A"), el("div", { class: "body" }, el("div", { class: "text typing" }, el("i"), el("i"), el("i"))));
+  $("#inner").append(m); scrollDown(); return m;
+}
+
+function addAssistant(r) {
+  const body = el("div", { class: "body" });
+  body.append(el("div", { class: "text", html: md(r.reply || "") }));
+  (r.cards || []).forEach(c => { try { const card = renderCard(c); if (card) body.append(card); } catch (e) { console.error(e); body.append(el("pre", {}, JSON.stringify(c, null, 1).slice(0, 800))); } });
+  // méta : source de la décision + latence
+  const d = r.decision || {};
+  const meta = el("div", { class: "msgact" });
+  if (r.recuperation) meta.append(el("span", { class: "tag warn" }, "↻ relancé automatiquement"));
+  meta.append(el("button", { title: "Copier la réponse", onclick: () => { try { navigator.clipboard.writeText(r.reply || ""); toast("Réponse copiée"); } catch {} } }, "⧉ Copier"));
+  const tr = renderTrace(r);
+  if (tr) meta.append(el("button", { title: "Voir comment AUSSI a décidé", onclick: () => tr.classList.toggle("open") }, "🧠 Raisonnement"));
+  if (r.latence_ms !== undefined) meta.append(el("small", {}, "répondu en " + (r.latence_ms < 1000 ? Math.round(r.latence_ms) + " ms" : (r.latence_ms / 1000).toFixed(1) + " s")));
+  body.append(meta);
+  if (tr) { if (showTrace) tr.classList.add("open"); body.append(tr); }
+  const opts = (r.pending && r.pending.options && r.pending.options.length) ? r.pending.options : (r.suggestions || []);
+  if (opts.length) body.append(el("div", { class: "sugg" }, opts.slice(0, r.pending ? 8 : 3).map((o, i) => el("button", { class: "chip" + (r.pending && i === 0 ? " primary" : ""), onclick: () => send(o) }, o))));
+  $("#inner").append(el("div", { class: "msg" }, el("div", { class: "avatar" }, "A"), body));
+  scrollDown();
+}
+const sourceLabel = s => ({ fusion: "⚡ fusion neuro + symbolique", contexte: "🔗 contexte de conversation", neuronal: "🧠 réseau neuronal", regles: "📐 règles", llm: "✨ arbitrage LLM", utilisateur: "👤 choix de l'utilisateur" }[s] || s);
+
+function renderTrace(r) {
+  if (!r.trace || !r.trace.length) return null;
+  const box = el("div", { class: "trace" });
+  const d = r.decision || {};
+  box.append(el("div", { class: "meta-row", style: "margin:0 0 10px" },
+    d.outil ? el("span", { class: "tag" }, "⚙ " + d.outil) : null,
+    d.source ? el("span", { class: "tag " + (d.source === "contexte" ? "symb" : d.source === "neuronal" || d.source === "llm" ? "neural" : "") }, sourceLabel(d.source)) : null,
+    d.confiance !== undefined ? el("span", { class: "tag" }, "confiance " + Math.round(d.confiance * 100) + " %") : null,
+    r.latence_ms !== undefined ? el("span", { class: "tag" }, "⏱ " + fmt(r.latence_ms) + " ms") : null));
+  box.append(el("div", { class: "pipeline" }, r.trace.map(t => el("div", { class: "pstep", title: t.detail }, el("span", { class: "ms" }, fmt(t.ms) + " ms"), el("b", {}, t.etape), el("div", { class: "d" }, t.detail)))));
+  const ex = (r.trace.find(t => t.explain) || {}).explain;
+  if (ex) {
+    const nn = ex.neuronal, sy = ex.symbolique || {};
+    const ev = Object.entries(ex.preuves || {}).flatMap(([k, v]) => v.slice(0, 4).map(x => `${k}: ${x}`));
+    box.append(el("div", { class: "ns" },
+      el("div", { class: "nsbox n" }, el("h5", {}, "🧠 Neuronal (MLP)"),
+        nn ? [bar(nn.intention, nn.p, 1, "neural", Math.round(nn.p * 100) + "%"), bar("dom. " + nn.domaine, nn.p_domaine, 1, "neural", Math.round(nn.p_domaine * 100) + "%")] : el("small", {}, "non utilisé (contexte)")),
+      el("div", { class: "nsbox s" }, el("h5", {}, "📐 Symbolique (règles)"),
+        el("div", {}, sy.intention ? `${sy.intention} · ${sy.domaine || "—"}` : "aucune règle déclenchée"),
+        el("div", { class: "ev" }, ev.slice(0, 8).map(e => el("span", {}, e)))),
+      el("div", { class: "nsbox f" }, el("h5", {}, "⚖ Arbitre"),
+        el("div", {}, el("b", {}, ex.intention), ex.domaine ? " / " + ex.domaine : ""),
+        el("div", { class: "gauge" }, el("i", { style: `width:${Math.round(ex.confiance * 100)}%` })),
+        el("small", { style: "color:var(--muted)" }, `confiance ${Math.round(ex.confiance * 100)} % · ${ex.accord_neuronal_symbolique === true ? "accord ✓" : ex.accord_neuronal_symbolique === false ? "désaccord → arbitrage" : "—"}`),
+        (ex.candidats || []).slice(1, 3).map(c => el("div", { style: "font-size:11px;color:var(--muted)" }, `alt. ${c.intention}${c.domaine ? "/" + c.domaine : ""} : ${c.score}`)))));
+  }
+  return box;
+}
+function bar(label, v, max, cls = "", txt) {
+  return el("div", { class: "bar" }, el("span", { style: "overflow:hidden;text-overflow:ellipsis;white-space:nowrap" }, label),
+    el("div", { class: "track" }, el("div", { class: "fill " + cls, style: `width:${Math.max(2, Math.min(100, 100 * v / (max || 1)))}%` })), el("span", { class: "v" }, txt ?? fmt(v)));
+}
+
+// ---------------------------------------------------------------- historique des conversations (navigateur)
+const convs = () => store.get("aussi.convs", []);
+function saveTurn(q, r) {
+  let all = convs();
+  let c = all.find(x => x.id === SESSION);
+  if (!c) { c = { id: SESSION, title: q.length > 46 ? q.slice(0, 45) + "…" : q, items: [] }; all.unshift(c); }
+  const slim = JSON.parse(JSON.stringify(r)); delete slim.trace;
+  c.items = (c.items || []).concat([{ q, r: slim }]).slice(-25);
+  c.updated = Date.now();
+  all = [c, ...all.filter(x => x.id !== c.id)].slice(0, 20);
+  for (let k = all.length; k > 0; k--) { try { localStorage.setItem("aussi.convs", JSON.stringify(all.slice(0, k))); break; } catch { } }
+  $("#convtitle").textContent = c.title;
+  renderHistory();
+}
+function ago(t) { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "maintenant" : m < 60 ? m + " min" : m < 1440 ? Math.round(m / 60) + " h" : Math.round(m / 1440) + " j"; }
+function renderHistory() {
+  const h = $("#history"); h.innerHTML = "";
+  const all = convs();
+  if (!all.length) { h.append(el("div", { class: "hempty" }, "Aucune conversation pour l'instant.")); return; }
+  all.forEach(c => h.append(el("div", { class: "hitem" + (c.id === SESSION ? " on" : ""), title: c.title, onclick: () => openConv(c.id) },
+    "💬", el("span", {}, c.title), el("small", {}, ago(c.updated || 0)),
+    el("button", { title: "Supprimer", onclick: ev => { ev.stopPropagation(); store.set("aussi.convs", convs().filter(x => x.id !== c.id)); if (c.id === SESSION) newChat(); else renderHistory(); } }, "✕"))));
+}
+function openConv(id) {
+  const c = convs().find(x => x.id === id); if (!c || busy) return;
+  SESSION = id; store.set("aussi.session", SESSION); latestBoard = null;
+  $("#inner").innerHTML = "";
+  c.items.forEach(it => { addUser(it.q); addAssistant(it.r); });
+  $("#convtitle").textContent = c.title;
+  renderHistory(); $("#side").classList.remove("open");
+}
+async function newChat() {
+  try { await fetch("/api/agent/reset", { method: "POST", body: JSON.stringify({ session: SESSION }) }); } catch {}
+  SESSION = "web-" + Math.random().toString(36).slice(2, 9); store.set("aussi.session", SESSION); latestBoard = null;
+  welcome(); renderHistory(); $("#side").classList.remove("open");
+}
+function setUser(name) {
+  if (!name || name === USER) return;
+  USER = name;
+  $("#pname").textContent = name;
+  $("#pav").textContent = name.split(/[\s-]+/).map(x => x[0]).join("").slice(0, 2).toUpperCase();
+}
+async function openFiles() {
+  $("#filesmodal").hidden = false;
+  const list = $("#fm-list"); list.innerHTML = "Chargement…";
+  try {
+    const s = await (await fetch("/api/agent/status")).json();
+    const files = (s.excel.fichiers || []).filter(n => !n.startsWith("aussi_") && n !== "export_aussi.xlsx");
+    list.innerHTML = "";
+    if (!files.length) list.append(el("div", { class: "hempty" }, "Aucun classeur. Dépose un fichier .xlsx pour commencer."));
+    files.forEach(n => list.append(el("div", { class: "fm-row" }, "📄", el("b", {}, n),
+      n.includes("_aussi") ? el("a", { class: "fm-dl", href: "/fichiers/" + encodeURIComponent(n) }, el("button", {}, "⬇ Télécharger")) :
+        el("button", { onclick: () => { $("#filesmodal").hidden = true; send(`Que contient ${n} ?`); } }, "Analyser"))));
+  } catch { list.textContent = "Liste indisponible."; }
+}
+
+// ---------------------------------------------------------------- envoi
+async function send(text) {
+  text = (text ?? $("#input").value).trim();
+  if (!text || busy) return;
+  if ($(".hero")) $("#inner").innerHTML = "";
+  $("#input").value = ""; autosize();
+  addUser(text);
+  busy = true; $("#send").disabled = true;
+  const typing = addTyping();
+  try {
+    const res = await fetch("/api/agent/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, session: SESSION }) });
+    const r = await res.json();
+    typing.remove();
+    if (r.error) addAssistant({ reply: "Erreur : " + r.error, statut: "erreur" }); else { addAssistant(r); saveTurn(text, r); }
+    if (r.contexte) setUser(r.contexte.utilisateur);
+    if ($("#obs").classList.contains("open")) loadMetrics();
+  } catch (e) { typing.remove(); addAssistant({ reply: "Le serveur ne répond pas : " + e.message, statut: "erreur" }); }
+  busy = false; $("#send").disabled = false; $("#input").focus();
+}
+function autosize() { const t = $("#input"); t.style.height = "auto"; t.style.height = Math.min(160, t.scrollHeight) + "px"; }
+
+// ---------------------------------------------------------------- cartes
+function card(title, icon, ...content) {
+  const head = el("div", { class: "card-h" }, el("span", {}, icon), el("b", {}, title), el("span", { class: "sp" }));
+  return { root: el("div", { class: "card" }, head, el("div", { class: "card-b" }, ...content)), head };
+}
+function kpis(list) { return el("div", { class: "kpis" }, list.filter(Boolean).map(([v, l]) => el("div", { class: "kpi" }, el("b", {}, v), el("span", {}, l)))); }
+
+function renderCard(c) {
+  switch (c.type) {
+    case "solution": return solutionCard(c);
+    case "compare": return compareCard(c);
+    case "check": return checkCard(c);
+    case "board": return boardCard(c);
+    case "decision": return decisionCard(c);
+    case "match": return matchCard(c);
+    case "tournament": return tournamentCard(c);
+    case "rl": return rlCard(c);
+    case "excel_table": return excelTableCard(c);
+    case "excel_calc": return excelCalcCard(c);
+    case "file": return fileCard(c);
+    case "routes_file": return routesCard(c);
+    case "rag": return ragCard(c);
+    case "memory": return memoryCard(c);
+    case "help": return helpCard(c);
+    default: return null;
+  }
+}
+
+function stepPlayer(steps, draw, list) {
+  const wrap = el("div", { class: "player" });
+  const range = el("input", { type: "range", min: 0, max: steps.length - 1, value: steps.length - 1 });
+  const lab = el("span", {});
+  let timer = null;
+  const play = el("button", { title: "Lecture" }, "▶");
+  const set = i => { range.value = i; draw(+i); lab.textContent = `étape ${i}/${steps.length - 1}`;
+    if (list) [...list.children].forEach((li, k) => li.classList.toggle("on", k === +i)); };
+  range.oninput = () => set(range.value);
+  play.onclick = () => {
+    if (timer) { clearInterval(timer); timer = null; play.textContent = "▶"; return; }
+    let i = +range.value >= steps.length - 1 ? 0 : +range.value; play.textContent = "⏸";
+    timer = setInterval(() => { set(i); i++; if (i >= steps.length) { clearInterval(timer); timer = null; play.textContent = "▶"; } }, Math.max(60, Math.min(600, 6000 / steps.length)));
+  };
+  if (list) [...list.children].forEach((li, k) => li.onclick = () => set(k));
+  wrap.append(el("button", { title: "Début", onclick: () => set(0) }, "⏮"), play, range, lab);
+  setTimeout(() => set(steps.length - 1), 0);
+  return wrap;
+}
+function stepList(steps) {
+  return el("ol", { class: "steps" }, steps.map((s, i) => el("li", {}, el("span", { class: "n" }, i), el("span", {}, s.action || "état initial"), el("span", { class: "g" }, "g=" + fmt(s.g)))));
+}
+
+function solutionCard(c) {
+  const st = c.stats || {};
+  const statusTag = { succes: ["ok", "Solution"], echec: ["ko", "Aucune solution"], arret: ["warn", "Arrêt de travail"] }[c.status];
+  const { root, head } = card(c.title, "🧭", kpis([
+    c.cost !== null && [fmt(c.cost), c.problem === "navigation" ? "km" : "coût"], [fmt(c.depth), "profondeur"],
+    [fmt(st.expanded), "nœuds développés"], [fmt(st.generated), "générés"], [fmt(st.max_memory_nodes), "mémoire max"],
+    [ms(st.time_s || 0), "temps"], st.effective_branching && [fmt(st.effective_branching, 2), "b* effectif"]]));
+  head.append(el("span", { class: "tag " + statusTag[0] }, statusTag[1]), el("span", { class: "tag" }, `${c.strategy} · ${c.mode}${c.heuristic && c.heuristic !== "None" ? " · h=" + c.heuristic : ""}`));
+  const steps = c.steps || [];
+  if (!steps.length) return root;
+  const stage = el("div", { class: "stage" });
+  const list = stepList(steps);
+  let draw = () => {};
+  const m = c.meta || {};
+  if (m.type === "map") draw = mapDrawer(stage, m, steps);
+  else if (m.type === "grid") draw = gridDrawer(stage, m, steps);
+  else if (m.type === "puzzle") draw = puzzleDrawer(stage, m, steps);
+  else if (m.type === "hanoi") draw = hanoiDrawer(stage, m, steps);
+  else if (m.type === "arithmetic") draw = arithDrawer(stage, m, steps);
+  else if (m.type === "equation") draw = i => { stage.innerHTML = ""; stage.append(el("div", { class: "big mono", style: "font-size:26px" }, steps[i].view)); };
+  else draw = i => { stage.innerHTML = ""; stage.append(el("pre", { class: "board" }, JSON.stringify(steps[i].view))); };
+  const left = el("div", {}, stage, steps.length > 1 ? stepPlayer(steps, draw, list) : null);
+  root.querySelector(".card-b").append(el("div", { class: "viz" + (m.type === "map" || (m.type === "grid" && m.grid[0].length > 30) ? " wide" : "") }, left, list));
+  if (steps.length <= 1) draw(0);
+  return root;
+}
+
+function mapDrawer(stage, m, steps) {
+  const cities = m.cities; const names = Object.keys(cities);
+  const lats = names.map(n => cities[n][0]), lons = names.map(n => cities[n][1]);
+  const minLat = Math.min(...lats), maxLat = Math.max(...lats), minLon = Math.min(...lons), maxLon = Math.max(...lons);
+  const W = 640, pad = 30, k = Math.cos(47 * Math.PI / 180);
+  const s = (W - 2 * pad) / ((maxLon - minLon) * k), H = Math.round((maxLat - minLat) * s + 2 * pad);
+  const P = n => [pad + (cities[n][1] - minLon) * k * s, pad + (maxLat - cities[n][0]) * s];
+  const path = steps.map(s => s.view);
+  return i => {
+    stage.innerHTML = "";
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%" });
+    const defs = sv("defs", {}, sv("linearGradient", { id: "rg", x1: 0, x2: 1 }, sv("stop", { offset: 0, "stop-color": "#4f46e5" }), sv("stop", { offset: 1, "stop-color": "#06b6d4" })));
+    svg.append(defs);
+    (m.roads || []).forEach(([a, b]) => { const [x1, y1] = P(a), [x2, y2] = P(b); svg.append(sv("line", { x1, y1, x2, y2, stroke: "var(--line2)", "stroke-width": 1.5 })); });
+    const sub = path.slice(0, i + 1);
+    if (sub.length > 1) svg.append(sv("polyline", { points: sub.map(n => P(n).join(",")).join(" "), fill: "none", stroke: "url(#rg)", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+    const placed = [];
+    const free = (x, y) => placed.every(([a, b]) => Math.abs(a - x) > 70 || Math.abs(b - y) > 13);
+    const order = [...names].sort((a, b) => (b === path[0] || b === path[path.length - 1]) - (a === path[0] || a === path[path.length - 1]));
+    order.forEach(n => {
+      const [x, y] = P(n); const on = path.includes(n); const end = n === path[0] || n === path[path.length - 1];
+      svg.append(sv("circle", { cx: x, cy: y, r: end ? 7 : on ? 5 : 3.2, fill: end ? (n === path[0] ? "#16a34a" : "#dc2626") : on ? "#4f46e5" : "var(--muted)", stroke: "var(--panel)", "stroke-width": 2 }));
+      if (on && (end || free(x + 7, y - 7))) { placed.push([x + 7, y - 7]); svg.append(sv("text", { x: x + 7, y: y - 7, "font-size": end ? 12.5 : 11, "font-weight": 700, fill: "var(--ink)", "paint-order": "stroke", stroke: "var(--panel2)", "stroke-width": 3 }, n)); }
+      else if (on) svg.append(sv("title", {}, n));
+      else svg.append(sv("title", {}, n));
+    });
+    stage.append(svg);
+  };
+}
+function gridDrawer(stage, m, steps) {
+  const g = m.grid, R = g.length, C = g[0].length, cs = Math.max(6, Math.min(26, Math.floor(540 / Math.max(R, C))));
+  const colors = { "#": "--wall", ".": "--floor", S: "--floor", G: "--floor", ":": "--grass", "~": "--water", "^": "--mountain" };
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  return i => {
+    stage.innerHTML = "";
+    const cv = el("canvas", { width: C * cs, height: R * cs, style: `width:${C * cs}px;max-width:100%;border-radius:8px` });
+    const ctx = cv.getContext("2d");
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      const ch = g[r][c]; ctx.fillStyle = /\d/.test(ch) ? css("--portal") : css(colors[ch] || "--floor"); ctx.fillRect(c * cs, r * cs, cs, cs);
+    }
+    const pts = steps.slice(0, i + 1).map(s => s.view);
+    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = Math.max(2, cs * .38); ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath();
+    pts.forEach(([r, c], k) => { const x = c * cs + cs / 2, y = r * cs + cs / 2; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+    const dot = ([r, c], col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(c * cs + cs / 2, r * cs + cs / 2, cs * .42, 0, 7); ctx.fill(); };
+    dot(m.start, "#16a34a"); dot(m.goal, "#dc2626"); if (pts.length) dot(pts[pts.length - 1], "#4f46e5");
+    stage.append(cv);
+  };
+}
+function puzzleDrawer(stage, m, steps) {
+  const n = m.n, sz = n > 3 ? 54 : 70;
+  return i => {
+    stage.innerHTML = "";
+    const b = el("div", { style: `display:grid;grid-template-columns:repeat(${n},${sz}px);gap:6px` });
+    steps[i].view.forEach(v => b.append(el("div", { style: `height:${sz}px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:${sz / 2.6}px;` + (v ? "background:var(--grad);color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.3)" : "border:2px dashed var(--line2)") }, v || "")));
+    stage.append(b);
+  };
+}
+function hanoiDrawer(stage, m, steps) {
+  const P = m.pegs, N = m.disks, W = 520, H = 40 + N * 22, pw = W / P;
+  const hue = d => `hsl(${240 - d * (180 / N)},75%,58%)`;
+  return i => {
+    stage.innerHTML = "";
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H + 10}`, width: "100%" });
+    svg.append(sv("rect", { x: 6, y: H, width: W - 12, height: 8, rx: 4, fill: "var(--line2)" }));
+    steps[i].view.forEach((peg, p) => {
+      const cx = pw * p + pw / 2;
+      svg.append(sv("rect", { x: cx - 4, y: 18, width: 8, height: H - 18, rx: 4, fill: "var(--line2)" }));
+      svg.append(sv("text", { x: cx, y: 12, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)", "font-weight": 700 }, String.fromCharCode(65 + p)));
+      peg.forEach((d, k) => { const w = 24 + (pw - 34) * d / N; svg.append(sv("rect", { x: cx - w / 2, y: H - 20 - k * 22, width: w, height: 18, rx: 9, fill: hue(d) })); });
+    });
+    stage.append(svg);
+  };
+}
+function arithDrawer(stage, m, steps) {
+  return i => {
+    stage.innerHTML = "";
+    stage.append(el("div", { style: "display:flex;gap:10px;flex-wrap:wrap;justify-content:center" }, steps[i].view.map(v =>
+      el("div", { class: "kpi", style: "text-align:center;min-width:70px" }, el("b", { style: v.valeur == m.target ? "color:var(--ok)" : "" }, v.valeur), el("span", { class: "mono" }, v.expression)))));
+    stage.append(el("div", { style: "margin-top:10px;color:var(--muted);font-size:12px" }, "cible : " + m.target));
+  };
+}
+
+function compareCard(c) {
+  const rows = c.rows;
+  const { root } = card("Comparaison — " + c.title, "⚖️");
+  const max = Math.max(...rows.map(r => r.expanded || 1));
+  const best = rows.filter(r => r.status === "succes" && Math.abs(r.cost - c.best_cost) < 1e-9).sort((a, b) => a.expanded - b.expanded)[0];
+  const tbl = el("table", { class: "t" }, el("tr", {}, ["Stratégie", "Mode", "Statut", "Coût", "Prof.", "Développés", "Mémoire", "Temps"].map((h, i) => el("th", { class: i > 2 ? "r" : "" }, h))),
+    rows.map(r => el("tr", { class: r === best ? "best" : "" }, el("td", {}, el("b", {}, r.strategy.toUpperCase())), el("td", {}, r.mode),
+      el("td", {}, el("span", { class: "tag " + (r.status === "succes" ? (Math.abs(r.cost - c.best_cost) < 1e-9 ? "ok" : "warn") : r.status === "arret" ? "warn" : "ko") }, r.status === "succes" ? (Math.abs(r.cost - c.best_cost) < 1e-9 ? "optimal" : "sous-optimal") : r.status)),
+      el("td", { class: "r" }, fmt(r.cost)), el("td", { class: "r" }, fmt(r.depth)), el("td", { class: "r" }, fmt(r.expanded)), el("td", { class: "r" }, fmt(r.max_memory_nodes)), el("td", { class: "r" }, ms(r.time_s)))));
+  const lmax = Math.log10(max + 1);
+  const bars = el("div", { class: "bars", style: "margin-top:14px" }, el("small", { style: "color:var(--muted)" }, "Nœuds développés (échelle logarithmique)"),
+    rows.map(r => bar(`${r.strategy.toUpperCase()} · ${r.mode}`, Math.log10((r.expanded || 0) + 1), lmax, r.status === "succes" && Math.abs(r.cost - c.best_cost) < 1e-9 ? "ok" : "bad", fmt(r.expanded))));
+  root.querySelector(".card-b").append(el("div", { class: "scroll" }, tbl), bars);
+  return root;
+}
+
+function checkCard(c) {
+  const ok = c.admissible_sur_chemin_optimal && c.consistante, adm = c.admissible_sur_chemin_optimal;
+  const v = ok ? ["ok", "✔ admissible et consistante"] : adm ? ["warn", "≈ admissible, non consistante"] : ["ko", "✘ non admissible"];
+  const { root } = card("Vérification de l'heuristique « " + c.heuristique + " »", "🔬",
+    el("div", { class: "verdict tag " + v[0], style: "font-size:14px" }, v[1]),
+    kpis([[fmt(c.etats_examines), "états examinés"], [fmt(c.arcs_examines), "arcs examinés"], [c.exhaustif ? "oui" : "échantillon", "exhaustif"], [fmt(c.cout_optimal_reference), "coût optimal (UCS)"]]),
+    el("p", { style: "margin:4px 0 0;color:var(--ink2)" }, c.conclusion));
+  const viol = [...(c.violations_admissibilite || []), ...(c.violations_consistance || [])].slice(0, 5);
+  if (viol.length) root.querySelector(".card-b").append(el("table", { class: "t", style: "margin-top:10px" }, el("tr", {}, Object.keys(viol[0]).map(k => el("th", {}, k))), viol.map(x => el("tr", {}, Object.values(x).map(y => el("td", {}, typeof y === "number" ? fmt(y, 2) : y))))));
+  return root;
+}
+
+// ---- jeux
+function gameBoard(game, cells, dims, opts = {}) {
+  const { legal = [], onMove = null, hl = null } = opts;
+  if (game === "tictactoe") {
+    const b = el("div", { class: "ttt", style: `grid-template-columns:repeat(${dims.cols},1fr)` });
+    cells.forEach((v, i) => b.append(el("button", { class: (v !== "." ? v : "") + (hl === String(i + 1) ? " hl" : ""), disabled: !onMove || v !== "." || null, onclick: () => onMove(String(i + 1)) }, v === "." ? "" : v === "X" ? "✕" : "◯")));
+    return b;
+  }
+  if (game === "puissance4") {
+    const b = el("div", { class: "c4", style: `grid-template-columns:repeat(${dims.cols},1fr)` });
+    if (onMove) for (let c = 0; c < dims.cols; c++) b.append(el("button", { class: "colbtn", disabled: !legal.includes(String(c + 1)) || null, onclick: () => onMove(String(c + 1)) }, "▼"));
+    let hlCell = -1;
+    if (hl) { const col = +hl - 1; for (let r = 0; r < dims.rows; r++) if (cells[r * dims.cols + col] !== ".") { hlCell = r * dims.cols + col; break; } }
+    cells.forEach((v, i) => b.append(el("div", { class: "cell " + (v !== "." ? v : "") + (i === hlCell ? " hl" : "") })));
+    return b;
+  }
+  if (game === "othello") {
+    const n = dims.rows, b = el("div", { class: "oth", style: `grid-template-columns:repeat(${n},1fr)` });
+    cells.forEach((v, i) => {
+      const name = "abcdefgh"[i % n] + (Math.floor(i / n) + 1);
+      const isLegal = legal.includes(name);
+      b.append(el("button", { class: "cell" + (hl === name ? " hl" : ""), disabled: !(onMove && isLegal) || null, onclick: () => onMove(name), title: name },
+        v !== "." ? el("div", { class: "disc " + v }) : isLegal && onMove ? el("div", { class: "legal" }) : null));
+    });
+    return b;
+  }
+  if (game === "nim") {
+    const b = el("div", { class: "nim" });
+    cells.forEach((p, i) => {
+      const row = el("div", { class: "pile" }, el("span", { class: "lbl" }, `tas ${i + 1}`));
+      for (let k = 0; k < p; k++) {
+        const take = p - k;
+        const s = el("button", { class: "stick", disabled: !onMove || null, title: `prendre ${take}`, onclick: () => onMove(`${i + 1}:${take}`) });
+        s.onmouseenter = () => [...row.querySelectorAll(".stick")].forEach((x, j) => x.classList.toggle("take", j >= k));
+        s.onmouseleave = () => [...row.querySelectorAll(".stick")].forEach(x => x.classList.remove("take"));
+        row.append(s);
+      }
+      if (!p) row.append(el("small", { style: "color:var(--muted)" }, "vide"));
+      b.append(row);
+    });
+    return b;
+  }
+  return el("pre", { class: "board" }, String(cells));
+}
+
+function boardCard(c) {
+  const cells = c.game === "nim" ? c.piles : c.cells;
+  const live = !c.terminal;
+  const title = c.jeu + (c.terminal ? " — " + c.issue : ` — à ${c.au_trait} de jouer`);
+  const { root, head } = card(title, "🎮");
+  head.append(el("span", { class: "tag" }, "tu es " + c.humain), c.terminal ? el("span", { class: "tag ok" }, "terminée") : el("span", { class: "tag symb" }, "partie en cours"));
+  const board = gameBoard(c.game, cells, c.dims, { legal: c.coups_legaux, onMove: live ? mv => { if (latestBoard === root) send(mv); else toast("Joue sur le plateau le plus récent."); } : null, hl: c.decision ? c.decision.action_str : null });
+  const side = el("div", {});
+  if (c.decision) side.append(decisionDetails(c.decision));
+  side.append(el("div", { style: "margin-top:8px;font-size:12px;color:var(--muted)" }, "Coups joués : " + (c.moves.join(" ") || "—")));
+  root.querySelector(".card-b").append(el("div", { class: "viz" }, el("div", { class: "stage" }, board), side));
+  if (latestBoard) latestBoard.querySelectorAll("button").forEach(b => b.disabled = true);
+  latestBoard = live ? root : null;
+  return root;
+}
+function decisionDetails(d) {
+  const det = d.details || {};
+  const box = el("div", {});
+  box.append(kpis([[d.action_str, "coup de " + d.player], [ms(d.time_s), "réflexion"],
+    det.profondeur_terminee !== undefined && [det.profondeur_terminee, "profondeur"], det.noeuds !== undefined && [fmt(det.noeuds), "nœuds"],
+    det.simulations !== undefined && [fmt(det.simulations), "simulations"], det.etats_connus !== undefined && [fmt(det.etats_connus), "états appris"]]));
+  if (det.valeurs_racine) {
+    const vals = det.valeurs_racine.slice(0, 7);
+    const clip = v => Math.max(-1.2, Math.min(1.2, v.valeur));
+    const lo = Math.min(...vals.map(clip)), hi = Math.max(...vals.map(clip)), span = hi - lo || 1;
+    box.append(el("div", { class: "bars" }, el("small", { style: "color:var(--muted)" }, "Valeurs Minimax à la racine (≤ = borne α-β, V/D n = gain/perte forcé)"),
+      vals.map(v => bar(`coup ${v.action}${v.exacte ? "" : " (≤)"}`, 0.15 + 0.85 * (clip(v) - lo) / span, 1, v.action === d.action_str ? "ok" : "", Math.abs(v.valeur) > 500 ? (v.valeur > 0 ? "V" + Math.round(1000 - v.valeur) : "D" + Math.round(1000 + v.valeur)) : v.valeur.toFixed(2)))));
+  } else if (det.visites_racine) {
+    const vals = det.visites_racine.slice(0, 7), vm = Math.max(...vals.map(v => v.visites));
+    box.append(el("div", { class: "bars" }, el("small", { style: "color:var(--muted)" }, "Visites MCTS à la racine (Q = gain moyen)"),
+      vals.map(v => bar(`coup ${v.action} · Q=${v.q.toFixed(2)}`, v.visites, vm, v.action === d.action_str ? "ok" : "", fmt(v.visites)))));
+  } else if (det.valeurs_q) {
+    const vals = det.valeurs_q.slice(0, 7);
+    box.append(el("div", { class: "bars" }, el("small", { style: "color:var(--muted)" }, "Valeurs Q apprises (−1 → +1)"),
+      vals.map(v => bar(`coup ${v.action}`, v.q + 1, 2, v.action === d.action_str ? "ok" : "neural", v.q.toFixed(2)))));
+  }
+  return box;
+}
+function decisionCard(c) {
+  const { root } = card("Conseil — " + c.position.jeu, "💡");
+  const g = c.game, cells = g === "nim" ? c.cells : c.cells;
+  root.querySelector(".card-b").append(el("div", { class: "viz" }, el("div", { class: "stage" }, gameBoard(g, cells, c.dims, { hl: c.decision.action_str })), decisionDetails(c.decision)));
+  return root;
+}
+function matchCard(c) {
+  const { root, head } = card(c.jeu + " — " + c.issue, "🤖");
+  head.append(el("span", { class: "tag" }, c.demi_coups + " demi-coups"));
+  const stage = el("div", { class: "stage" });
+  const steps = c.frames.map((f, i) => ({ action: i ? `${c.decisions[i - 1].player} joue ${c.coups[i - 1]}` : "départ", g: i }));
+  const draw = i => { stage.innerHTML = ""; stage.append(gameBoard(c.game, c.frames[i], c.dims, { hl: i ? c.coups[i - 1] : null })); };
+  const agents = el("div", {}, Object.entries(c.agents).map(([p, a]) => el("div", { class: "kpi", style: "margin-bottom:6px" }, el("b", { style: "font-size:14px" }, p), el("span", {}, a))));
+  const times = {}; c.decisions.forEach(d => { times[d.player] = (times[d.player] || 0) + d.time_s; });
+  agents.append(el("small", { style: "color:var(--muted)" }, "Temps total : " + Object.entries(times).map(([p, t]) => `${p} ${t.toFixed(1)} s`).join(" · ")));
+  root.querySelector(".card-b").append(el("div", { class: "viz" }, el("div", {}, stage, stepPlayer(steps, draw)), agents));
+  return root;
+}
+function tournamentCard(c) {
+  const s = c.score, n = c.parties;
+  const { root } = card("Tournoi — " + c.jeu, "🏆");
+  const seg = (v, col, l) => v ? el("div", { style: `flex:${v};background:${col};color:#fff;padding:8px;text-align:center;font-weight:700;font-size:12px` }, `${l} ${v}`) : null;
+  root.querySelector(".card-b").append(
+    el("div", { style: "display:flex;border-radius:12px;overflow:hidden;margin-bottom:12px" }, seg(s.A, "#4f46e5", "A"), seg(s.nulle, "#94a3b8", "nulles"), seg(s.B, "#06b6d4", "B")),
+    el("table", { class: "t" }, el("tr", {}, ["", "Agent", "Victoires", "Temps moyen", "Profondeur / sims"].map(h => el("th", {}, h))),
+      [["A", c.A, s.A, c.stats_A], ["B", c.B, s.B, c.stats_B]].map(([k, a, w, st]) => el("tr", {}, el("td", {}, el("b", {}, k)), el("td", {}, a), el("td", {}, `${w}/${n}`),
+        el("td", {}, st.temps_moyen_s ? ms(st.temps_moyen_s) : "—"), el("td", {}, st.profondeur_terminee_moyen ? fmt(st.profondeur_terminee_moyen, 1) + " prof." : st.simulations_moyen ? fmt(Math.round(st.simulations_moyen)) + " sims" : "—")))));
+  return root;
+}
+function lineChart(points, series, W = 560, H = 220) {
+  const pad = { l: 40, r: 12, t: 12, b: 28 };
+  const xs = points.map(p => p.episode), xmax = Math.max(...xs), ymax = Math.max(...points.flatMap(p => series.map(s => p[s.key])));
+  const X = x => pad.l + (W - pad.l - pad.r) * x / (xmax || 1), Y = y => H - pad.b - (H - pad.t - pad.b) * y / (ymax || 1);
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%" });
+  for (let k = 0; k <= 4; k++) { const y = ymax * k / 4; svg.append(sv("line", { x1: pad.l, x2: W - pad.r, y1: Y(y), y2: Y(y), stroke: "var(--line)" }), sv("text", { x: pad.l - 6, y: Y(y) + 4, "text-anchor": "end", "font-size": 10, fill: "var(--muted)" }, Math.round(y))); }
+  [0, .5, 1].forEach(f => svg.append(sv("text", { x: X(xmax * f), y: H - 8, "text-anchor": "middle", "font-size": 10, fill: "var(--muted)" }, fmt(Math.round(xmax * f)))));
+  series.forEach(s => {
+    svg.append(sv("polyline", { points: points.map(p => `${X(p.episode)},${Y(p[s.key])}`).join(" "), fill: "none", stroke: s.color, "stroke-width": 2.5, "stroke-linejoin": "round" }));
+    points.forEach(p => svg.append(sv("circle", { cx: X(p.episode), cy: Y(p[s.key]), r: 3, fill: s.color })));
+  });
+  return el("div", {}, svg, el("div", { style: "display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--muted)" }, series.map(s => el("span", {}, el("i", { style: `display:inline-block;width:10px;height:10px;border-radius:3px;background:${s.color};margin-right:5px` }), s.label))));
+}
+function rlCard(c) {
+  const { root, head } = card("Apprentissage par renforcement — " + c.jeu, "🧠",
+    kpis([[fmt(c.episodes), "parties d'entraînement"], [c.temps_s + " s", "durée"], [fmt(c.etats), "états appris"],
+      [c.contre_minimax.join(" / "), "vs Minimax parfait"]]),
+    el("small", { style: "color:var(--muted)" }, "Évaluation périodique : 200 parties contre un joueur aléatoire"),
+    lineChart(c.courbe, [{ key: "victoires", color: "#16a34a", label: "victoires" }, { key: "nulles", color: "#94a3b8", label: "nulles" }, { key: "defaites", color: "#dc2626", label: "défaites" }]));
+  head.append(el("span", { class: "tag neural" }, "Q-learning · self-play"));
+  return root;
+}
+function tableOf(rows, cols) {
+  cols = cols || Object.keys(rows[0] || {});
+  return el("div", { class: "scroll" }, el("table", { class: "t" }, el("tr", {}, cols.map(h => el("th", {}, h))), rows.map(r => el("tr", {}, cols.map(h => el("td", { class: typeof r[h] === "number" ? "r" : "" }, typeof r[h] === "number" ? fmt(r[h], 2) : (r[h] ?? "")))))));
+}
+function excelTableCard(c) {
+  const { root, head } = card(c.fichier + " · " + c.feuille, "📊", kpis([[c.lignes, "lignes"], [c.colonnes.length, "colonnes"], [c.feuilles.length, "feuilles"]]), tableOf(c.apercu, c.colonnes));
+  const nums = c.profil_colonnes.filter(x => x.type === "nombre");
+  if (nums.length) root.querySelector(".card-b").append(el("div", { style: "margin-top:10px" }, tableOf(nums.map(x => ({ colonne: x.colonne, somme: x.somme, moyenne: x.moyenne, min: x.min, max: x.max })))));
+  head.append(el("span", { class: "tag ok" }, "Excel"));
+  return root;
+}
+function excelCalcCard(c) {
+  const r = c.resultat;
+  let content;
+  if (typeof r === "object") { const vals = Object.entries(r), mx = Math.max(...vals.map(v => v[1])); content = el("div", { class: "bars" }, vals.map(([k, v]) => bar(k, v, mx, "", fmt(v, 2)))); }
+  else content = el("div", {}, el("div", { class: "big" }, fmt(r, 2)), el("small", { style: "color:var(--muted)" }, `${c.operation} de ${c.colonne} sur ${c.valeurs} valeurs`));
+  return card(`${c.operation} de ${c.colonne}${c.par ? " par " + c.par : ""} — ${c.fichier}`, "🧮", content).root;
+}
+function fileCard(c) {
+  const { root } = card("Fichier produit : " + c.fichier, "📁", el("a", { class: "dl", href: c.telechargement, download: c.fichier }, "⬇ Télécharger " + c.fichier),
+    c.apercu && Array.isArray(c.apercu) && typeof c.apercu[0] !== "object" ? el("div", { style: "margin-top:8px;color:var(--muted);font-size:12px" }, "Aperçu : " + c.apercu.join(" · ")) : null);
+  return root;
+}
+function routesCard(c) {
+  const { root } = card("Itinéraires optimaux (A*) — " + c.source, "🚚", kpis([[c.lignes, "trajets"], [fmt(c.distance_totale_km) + " km", "distance totale"], [c.erreurs, "erreurs"]]),
+    tableOf(c.apercu.map(r => ({ départ: r.depart, arrivée: r.arrivee, km: r.distance_km, itinéraire: r.itineraire }))),
+    el("div", { style: "margin-top:10px" }, el("a", { class: "dl", href: c.telechargement, download: c.fichier }, "⬇ Télécharger " + c.fichier)));
+  return root;
+}
+function ragCard(c) {
+  if (!c.sources || !c.sources.length) return null;
+  const { root, head } = card("Sources", "📚");
+  head.append(el("span", { class: "tag symb" }, c.mode || "extractif"), el("span", { class: "tag" }, "confiance " + Math.round(c.confiance * 100) + " %"));
+  root.querySelector(".card-b").append(el("div", {}, c.sources.map((s, i) => {
+    const p = (c.passages || [])[i];
+    const det = el("details", { style: "margin-bottom:6px" }, el("summary", { style: "cursor:pointer" }, el("span", { class: "cite" }, s.n), " ", el("b", {}, s.section), el("span", { style: "color:var(--muted)" }, " — " + s.source)),
+      p ? el("p", { style: "color:var(--ink2);font-size:12.5px;margin:6px 0 0 26px" }, p.texte) : null);
+    return det;
+  })));
+  return root;
+}
+function memoryCard(c) {
+  const prefs = Object.entries(c.preferences || {}), st = c.statistiques || {}, p = st.parties || {};
+  const { root } = card("Mémoire de " + ((c.profil || {}).nom || c.utilisateur || "l'utilisateur"), "💾",
+    kpis([[st.requetes ?? 0, "requêtes"], [p.gagnees ?? 0, "parties gagnées"], [p.perdues ?? 0, "perdues"], [(c.faits || []).length, "faits"]]),
+    el("div", { class: "sugg", style: "margin:0" }, prefs.length ? prefs.map(([k, v]) => el("span", { class: "tag symb" }, `${k} : ${v}`)) : el("small", { style: "color:var(--muted)" }, "Aucune préférence mémorisée.")),
+    (c.faits || []).length ? el("ul", { style: "margin:10px 0 0;padding-left:18px;color:var(--ink2)" }, c.faits.map(f => el("li", {}, f))) : null);
+  return root;
+}
+function helpCard(c) {
+  const box = el("div", { class: "grid6", style: "margin-top:0" });
+  Object.entries(c.modules).forEach(([mod, tools]) => box.append(el("div", { class: "cap" }, el("b", {}, mod), el("small", {}, tools.map(t => t.label).join(" · ")),
+    tools.flatMap(t => t.exemples).slice(0, 3).map(e => el("button", { onclick: () => send(e) }, e)))));
+  return card("Capacités d'AUSSI", "✨", box).root;
+}
+
+// ---------------------------------------------------------------- observabilité
+async function loadMetrics() {
+  const box = $("#obsin");
+  try {
+    const m = await (await fetch("/api/agent/metrics")).json();
+    box.innerHTML = "";
+    box.append(el("h3", {}, "📈 Observabilité"), el("small", { style: "color:var(--muted)" }, "Fenêtre glissante · journal d'audit JSONL"));
+    const pct = x => Math.round((x || 0) * 100) + " %";
+    box.append(el("div", { class: "k2" }, [[m.requetes, "requêtes"], [fmt(m.latence_ms.p50) + " ms", "latence p50"], [fmt(m.latence_ms.p95) + " ms", "latence p95"],
+      [pct(m.taux_succes), "succès"], [pct(m.taux_clarification), "clarifications"], [pct(m.taux_recuperation), "récupérations"]].map(([v, l]) => el("div", { class: "kpi" }, el("b", {}, v), el("span", {}, l)))));
+    const sec = (t, obj, cls) => { const e = Object.entries(obj || {}); if (!e.length) return; const mx = Math.max(...e.map(x => x[1])); box.append(el("div", { class: "sec-title", style: "margin-left:0" }, t), el("div", { class: "bars" }, e.map(([k, v]) => bar(k, v, mx, cls, v)))); };
+    sec("Outils appelés", m.par_outil, ""); sec("Source de la décision", m.par_source, "neural"); sec("Statuts", m.statuts, "symb");
+    box.append(el("div", { class: "sec-title", style: "margin-left:0" }, "Dernières requêtes (audit)"),
+      el("div", { class: "log" }, m.dernieres.map(r => el("div", {}, el("span", { class: "m" }, r.message), el("span", { class: "tag " + (r.statut === "ok" ? "ok" : r.statut === "erreur" ? "ko" : "warn") }, r.statut),
+        el("span", { class: "x mono" }, `${r.ts.slice(11)} · ${r.trace_id} · ${r.outil || "—"} · ${r.source || "—"} · ${fmt(r.latence_ms)} ms`)))));
+  } catch (e) { box.textContent = "Métriques indisponibles."; }
+}
+
+// ---------------------------------------------------------------- événements
+$("#send").onclick = () => send();
+$("#input").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+$("#input").addEventListener("input", autosize);
+$("#newchat").onclick = newChat;
+$("#obsbtn").onclick = () => { const o = $("#obs").classList.toggle("open"); $("#obsbtn").setAttribute("aria-pressed", o); $("#nav-obs").classList.toggle("active", o); if (o) loadMetrics(); };
+$("#nav-obs").onclick = () => $("#obsbtn").click();
+$("#nav-chat").onclick = () => { $("#side").classList.remove("open"); $("#input").focus(); };
+$("#nav-files").onclick = openFiles;
+$("#fm-close").onclick = () => { $("#filesmodal").hidden = true; };
+$("#filesmodal").onclick = e => { if (e.target.id === "filesmodal") $("#filesmodal").hidden = true; };
+$("#menubtn").onclick = () => $("#side").classList.toggle("open");
+$("#tracebtn").onclick = () => { showTrace = !showTrace; store.set("aussi.trace", showTrace); $("#tracebtn").setAttribute("aria-pressed", showTrace); document.querySelectorAll(".trace").forEach(t => t.classList.toggle("open", showTrace)); };
+$("#tracebtn").setAttribute("aria-pressed", showTrace);
+$("#themebtn").onclick = () => { const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); const nxt = cur === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = nxt; store.set("aussi.theme", nxt); };
+const savedTheme = store.get("aussi.theme", null); if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+const onUpload = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const b64 = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result.split(",")[1]); fr.readAsDataURL(f); });
+  const res = await (await fetch("/api/agent/upload", { method: "POST", body: JSON.stringify({ name: f.name, data: b64 }) })).json();
+  if (res.error) toast(res.error); else { toast("Fichier déposé : " + res.fichier); send(`Que contient ${res.fichier} ?`); }
+  e.target.value = "";
+  $("#filesmodal").hidden = true;
+};
+$("#upfile").onchange = onUpload;
+$("#upfile2").onchange = onUpload;
+setInterval(() => { if ($("#obs").classList.contains("open")) loadMetrics(); }, 5000);
+fetch("/api/agent/memory").then(r => r.json()).then(m => { setUser((m.profil || {}).nom); if ($(".hero")) welcome(); }).catch(() => {});
+welcome(); renderHistory();
+// liens profonds : #q=une demande  ·  #demo=demande 1||demande 2&trace=1&theme=dark&obs=1&scroll=top
+(async () => {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("theme")) document.documentElement.dataset.theme = h.get("theme");
+  if (h.get("still") === "1") document.documentElement.classList.add("still");
+  if (h.get("trace") === "1") { showTrace = true; $("#tracebtn").setAttribute("aria-pressed", true); }
+  if (h.get("q")) await send(h.get("q"));
+  if (h.get("demo")) for (const m of h.get("demo").split("||")) await send(m);
+  if (h.get("obs") === "1") $("#obsbtn").click();
+  if (h.get("scroll")) setTimeout(() => { const th = $("#thread"); th.style.scrollBehavior = "auto";
+    const v = h.get("scroll"), msgs = document.querySelectorAll(".msg");
+    if (v === "top") th.scrollTop = 0;
+    else if (v.startsWith("msg")) { const m = msgs[+v.slice(3)] || msgs[msgs.length - 1]; th.scrollTop = m.offsetTop - 12; }
+    else if (v.startsWith("el:")) { const all = document.querySelectorAll(v.slice(3)); const e = all[all.length - 1]; if (e) th.scrollTop = e.offsetTop - 80; }
+    else if (v.startsWith("card")) { const c = document.querySelectorAll(".card")[+v.slice(4)]; if (c) th.scrollTop = c.offsetTop - 12; }
+    else th.scrollTop = +v;
+    document.body.dataset.ready = "1"; }, 900);
+  else document.body.dataset.ready = "1";
+})();
+</script>
+</body>
+</html>

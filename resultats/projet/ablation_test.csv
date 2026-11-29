@@ -1,0 +1,4 @@
+jeu,config,cas,correctes,clarifications,erronees,precision,taux_erreur,surete,suivis_corrects,latence_moy_ms,latence_p95_ms
+test,regles,40,32,3,5,0.8,0.125,0.875,5/5,9.4,21.16
+test,neuronal,40,32,5,3,0.8,0.075,0.925,0/5,3.8,11.97
+test,neurosymbolique,40,35,2,3,0.875,0.075,0.925,5/5,9.85,24.94

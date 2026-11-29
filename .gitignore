@@ -19,3 +19,10 @@ htmlcov/
 # OS
 .DS_Store
 Thumbs.db
+# AUSSI : fichiers produits à l'exécution
+donnees/fichiers/*_aussi.xlsx
+donnees/fichiers/aussi_*.xlsx
+donnees/fichiers/export_aussi.xlsx
+
+# Présentation (diffusée sur Moodle, pas dans le dépôt public)
+docs/presentation/

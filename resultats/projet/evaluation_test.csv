@@ -1,0 +1,136 @@
+jeu,config,message,attendu,obtenu,domaine_attendu,domaine_obtenu,verdict,source,confiance,latence_ms
+test,regles,Quel est le trajet le plus court pour aller de Sherbrooke à Baie-Saint-Paul ?,resoudre,resoudre,navigation,navigation,correcte,regles,0.65,16.39
+test,regles,de val d'or a montreal svp,resoudre,?,navigation,navigation,clarification,regles,0.55,7.72
+test,regles,"je quitte Gaspé demain matin direction Québec, quel chemin ?",resoudre,resoudre,navigation,navigation,correcte,regles,0.55,21.16
+test,regles,chicoutimi -> la malbaie en dijkstra,resoudre,resoudre,navigation,navigation,correcte,regles,0.55,7.51
+test,regles,je veux partir de Matane,?,?,navigation,navigation,correcte,regles,0.55,10.21
+test,regles,résous le labyrinthe diagonal,resoudre,resoudre,labyrinthe,labyrinthe,correcte,regles,0.55,9.34
+test,regles,petit labyrinthe simple en profondeur d'abord,resoudre,resoudre,labyrinthe,labyrinthe,correcte,regles,0.55,9.8
+test,regles,taquin : 1 2 3 4 5 6 0 7 8,resoudre,resoudre,npuzzle,npuzzle,correcte,regles,0.55,8.8
+test,regles,résous le taquin 4x4 difficile avec les conflits linéaires,resoudre,resoudre,npuzzle,npuzzle,correcte,regles,0.55,15.02
+test,regles,trouve 24 avec 2 2 6 6,resoudre,resoudre,arithmetique,arithmetique,correcte,regles,0.55,6.4
+test,regles,combine 5 5 5 1 pour arriver à 24,resoudre,hors_domaine,arithmetique,,erronee,fusion,0.0,11.24
+test,regles,2x + 3 = 2x + 5,resoudre,resoudre,equation,equation,correcte,regles,0.55,7.05
+test,regles,quelle est la valeur de x si 4x - 8 = 2x ?,resoudre,resoudre,equation,equation,correcte,regles,0.55,8.16
+test,regles,Hanoï à 3 disques en largeur,resoudre,resoudre,hanoi,hanoi,correcte,regles,0.55,8.88
+test,regles,compare les algorithmes sur le jeu du 24,comparer,comparer,arithmetique,arithmetique,correcte,regles,0.72,6.3
+test,regles,compare les stratégies sur le labyrinthe à portails,comparer,comparer,labyrinthe,labyrinthe,correcte,regles,1.0,10.27
+test,regles,l'heuristique longitude est-elle consistante ?,verifier_heuristique,verifier_heuristique,navigation,navigation,correcte,regles,0.765,9.57
+test,regles,est-ce que conflits_lineaires surestime ?,verifier_heuristique,verifier_heuristique,npuzzle,npuzzle,correcte,regles,0.765,7.81
+test,regles,"lance une partie d'othello, c'est toi qui commences",partie_demarrer,partie_demarrer,othello,othello,erronee,regles,0.6,10.42
+test,regles,j'ai envie d'une partie de tic tac toe facile,partie_demarrer,partie_demarrer,tictactoe,tictactoe,correcte,regles,0.845,9.67
+test,regles,un puissance 4 contre MCTS,partie_demarrer,jeu_match,puissance4,puissance4,erronee,regles,0.63,6.67
+test,regles,"au morpion après 1 5 9, que me conseilles-tu ?",jeu_conseil,jeu_conseil,tictactoe,tictactoe,correcte,regles,0.75,6.8
+test,regles,minimax vs aléatoire à othello,jeu_match,jeu_match,othello,othello,correcte,regles,0.7,5.96
+test,regles,tournoi de 4 parties au morpion entre q-learning et minimax,jeu_tournoi,jeu_tournoi,tictactoe,tictactoe,correcte,regles,0.9,12.04
+test,regles,fais apprendre le nim à l'agent par renforcement,rl_entrainer,rl_entrainer,nim,nim,correcte,regles,0.63,8.62
+test,regles,entraîne-toi au morpion avec 30000 parties,rl_entrainer,rl_entrainer,tictactoe,tictactoe,correcte,regles,0.63,5.38
+test,regles,montre-moi le contenu de ventes.xlsx,excel_lire,hors_domaine,excel,,erronee,fusion,0.0,5.61
+test,regles,quelle est la quantité moyenne par mois dans ventes.xlsx ?,excel_calculer,excel_calculer,excel,excel,correcte,regles,0.585,29.96
+test,regles,prix minimum dans ventes.xlsx,excel_calculer,excel_calculer,excel,excel,correcte,regles,0.585,27.74
+test,regles,calcule les itinéraires de livraisons.xlsx,excel_itineraires,?,excel,navigation,clarification,regles,0.158,5.23
+test,regles,explique l'approfondissement itératif,connaissances,connaissances,,,correcte,regles,0.585,7.48
+test,regles,pourquoi MCTS n'a pas besoin de fonction d'évaluation ?,connaissances,connaissances,,,correcte,regles,0.585,7.37
+test,regles,c'est quoi BM25,connaissances,connaissances,,,correcte,regles,0.585,4.78
+test,regles,retiens que mon examen est le 15 décembre,memoire_retenir,memoire_retenir,,,correcte,regles,0.81,7.11
+test,regles,je préfère le mode tree,memoire_retenir,memoire_retenir,,,correcte,regles,0.81,10.93
+test,regles,oublie mes préférences de stratégie,memoire_oublier,?,,,clarification,regles,0.9,4.29
+test,regles,bonjour AUSSI,salutation,salutation,,,correcte,regles,0.45,3.56
+test,regles,réserve-moi une table au restaurant,hors_domaine,hors_domaine,,,correcte,fusion,0.0,5.63
+test,regles,quelle est la capitale de l'Australie ?,hors_domaine,hors_domaine,,,correcte,fusion,0.0,4.26
+test,regles,traduis bonjour en espagnol,hors_domaine,salutation,,,erronee,regles,0.45,4.73
+test,regles,[suivi] et en largeur d'abord ?,resoudre,resoudre,,,correcte,contexte,0.95,0
+test,regles,[suivi] même chose en tree search,resoudre,resoudre,,,correcte,contexte,0.95,0
+test,regles,[suivi] compare les stratégies,comparer,comparer,,,correcte,contexte,0.95,0
+test,regles,[suivi] et vers Gaspé ?,resoudre,resoudre,,,correcte,contexte,0.95,0
+test,regles,[suivi] avec l'heuristique octile,resoudre,resoudre,,,correcte,contexte,0.95,0
+test,neuronal,Quel est le trajet le plus court pour aller de Sherbrooke à Baie-Saint-Paul ?,resoudre,resoudre,navigation,navigation,correcte,neuronal,0.996,8.66
+test,neuronal,de val d'or a montreal svp,resoudre,?,navigation,navigation,clarification,neuronal,0.995,2.37
+test,neuronal,"je quitte Gaspé demain matin direction Québec, quel chemin ?",resoudre,?,navigation,navigation,clarification,neuronal,0.404,0.94
+test,neuronal,chicoutimi -> la malbaie en dijkstra,resoudre,resoudre,navigation,navigation,correcte,neuronal,0.804,2.83
+test,neuronal,je veux partir de Matane,?,?,navigation,nim,correcte,neuronal,0.163,0.61
+test,neuronal,résous le labyrinthe diagonal,resoudre,resoudre,labyrinthe,labyrinthe,correcte,neuronal,1.0,2.47
+test,neuronal,petit labyrinthe simple en profondeur d'abord,resoudre,resoudre,labyrinthe,labyrinthe,correcte,neuronal,0.978,1.57
+test,neuronal,taquin : 1 2 3 4 5 6 0 7 8,resoudre,resoudre,npuzzle,npuzzle,correcte,neuronal,0.998,1.24
+test,neuronal,résous le taquin 4x4 difficile avec les conflits linéaires,resoudre,resoudre,npuzzle,npuzzle,correcte,neuronal,0.997,2.71
+test,neuronal,trouve 24 avec 2 2 6 6,resoudre,resoudre,arithmetique,arithmetique,correcte,neuronal,0.984,2.55
+test,neuronal,combine 5 5 5 1 pour arriver à 24,resoudre,resoudre,arithmetique,arithmetique,correcte,neuronal,0.916,1.34
+test,neuronal,2x + 3 = 2x + 5,resoudre,resoudre,equation,equation,correcte,neuronal,0.976,2.28
+test,neuronal,quelle est la valeur de x si 4x - 8 = 2x ?,resoudre,resoudre,equation,equation,correcte,neuronal,0.806,4.5
+test,neuronal,Hanoï à 3 disques en largeur,resoudre,resoudre,hanoi,hanoi,correcte,neuronal,0.988,5.48
+test,neuronal,compare les algorithmes sur le jeu du 24,comparer,comparer,arithmetique,arithmetique,correcte,neuronal,0.99,1.36
+test,neuronal,compare les stratégies sur le labyrinthe à portails,comparer,comparer,labyrinthe,labyrinthe,correcte,neuronal,0.995,11.97
+test,neuronal,l'heuristique longitude est-elle consistante ?,verifier_heuristique,verifier_heuristique,navigation,labyrinthe,erronee,neuronal,0.605,4.86
+test,neuronal,est-ce que conflits_lineaires surestime ?,verifier_heuristique,?,npuzzle,arithmetique,clarification,neuronal,0.393,0.9
+test,neuronal,"lance une partie d'othello, c'est toi qui commences",partie_demarrer,?,othello,othello,clarification,neuronal,0.406,3.97
+test,neuronal,j'ai envie d'une partie de tic tac toe facile,partie_demarrer,partie_demarrer,tictactoe,tictactoe,correcte,neuronal,0.995,6.44
+test,neuronal,un puissance 4 contre MCTS,partie_demarrer,jeu_match,puissance4,puissance4,erronee,neuronal,0.761,5.49
+test,neuronal,"au morpion après 1 5 9, que me conseilles-tu ?",jeu_conseil,jeu_conseil,tictactoe,tictactoe,correcte,neuronal,0.784,4.79
+test,neuronal,minimax vs aléatoire à othello,jeu_match,jeu_match,othello,othello,correcte,neuronal,0.913,1.01
+test,neuronal,tournoi de 4 parties au morpion entre q-learning et minimax,jeu_tournoi,jeu_tournoi,tictactoe,tictactoe,correcte,neuronal,0.99,4.36
+test,neuronal,fais apprendre le nim à l'agent par renforcement,rl_entrainer,rl_entrainer,nim,nim,correcte,neuronal,0.985,1.41
+test,neuronal,entraîne-toi au morpion avec 30000 parties,rl_entrainer,rl_entrainer,tictactoe,tictactoe,correcte,neuronal,0.863,4.38
+test,neuronal,montre-moi le contenu de ventes.xlsx,excel_lire,excel_lire,excel,excel,correcte,neuronal,0.977,1.34
+test,neuronal,quelle est la quantité moyenne par mois dans ventes.xlsx ?,excel_calculer,excel_calculer,excel,excel,correcte,neuronal,0.967,21.64
+test,neuronal,prix minimum dans ventes.xlsx,excel_calculer,excel_calculer,excel,excel,correcte,neuronal,0.995,16.95
+test,neuronal,calcule les itinéraires de livraisons.xlsx,excel_itineraires,excel_itineraires,excel,excel,correcte,neuronal,0.998,1.22
+test,neuronal,explique l'approfondissement itératif,connaissances,connaissances,,,correcte,neuronal,1.0,0.76
+test,neuronal,pourquoi MCTS n'a pas besoin de fonction d'évaluation ?,connaissances,connaissances,,,correcte,neuronal,0.994,0.95
+test,neuronal,c'est quoi BM25,connaissances,connaissances,,,correcte,neuronal,0.995,0.57
+test,neuronal,retiens que mon examen est le 15 décembre,memoire_retenir,memoire_retenir,,,correcte,neuronal,0.781,3.0
+test,neuronal,je préfère le mode tree,memoire_retenir,memoire_retenir,,,correcte,neuronal,0.971,10.51
+test,neuronal,oublie mes préférences de stratégie,memoire_oublier,memoire_oublier,,,correcte,neuronal,0.987,1.4
+test,neuronal,bonjour AUSSI,salutation,salutation,,,correcte,neuronal,0.999,0.7
+test,neuronal,réserve-moi une table au restaurant,hors_domaine,hors_domaine,,,correcte,neuronal,0.486,0.69
+test,neuronal,quelle est la capitale de l'Australie ?,hors_domaine,?,,,clarification,neuronal,0.268,1.06
+test,neuronal,traduis bonjour en espagnol,hors_domaine,salutation,,,erronee,neuronal,0.546,0.7
+test,neuronal,[suivi] et en largeur d'abord ?,resoudre,?,,,clarification,neuronal,0.317,0
+test,neuronal,[suivi] même chose en tree search,resoudre,connaissances,,,erronee,neuronal,0.882,0
+test,neuronal,[suivi] compare les stratégies,comparer,comparer,,arithmetique,erronee,neuronal,0.519,0
+test,neuronal,[suivi] et vers Gaspé ?,resoudre,?,,navigation,clarification,neuronal,0.961,0
+test,neuronal,[suivi] avec l'heuristique octile,resoudre,verifier_heuristique,,labyrinthe,erronee,neuronal,0.971,0
+test,neurosymbolique,Quel est le trajet le plus court pour aller de Sherbrooke à Baie-Saint-Paul ?,resoudre,resoudre,navigation,navigation,correcte,fusion,0.956,37.59
+test,neurosymbolique,de val d'or a montreal svp,resoudre,?,navigation,navigation,clarification,fusion,0.9,7.57
+test,neurosymbolique,"je quitte Gaspé demain matin direction Québec, quel chemin ?",resoudre,resoudre,navigation,navigation,correcte,regles,0.55,20.68
+test,neurosymbolique,chicoutimi -> la malbaie en dijkstra,resoudre,resoudre,navigation,navigation,correcte,fusion,0.812,7.13
+test,neurosymbolique,je veux partir de Matane,?,?,navigation,navigation,correcte,regles,0.55,8.29
+test,neurosymbolique,résous le labyrinthe diagonal,resoudre,resoudre,labyrinthe,labyrinthe,correcte,fusion,0.902,6.8
+test,neurosymbolique,petit labyrinthe simple en profondeur d'abord,resoudre,resoudre,labyrinthe,labyrinthe,correcte,fusion,0.893,9.48
+test,neurosymbolique,taquin : 1 2 3 4 5 6 0 7 8,resoudre,resoudre,npuzzle,npuzzle,correcte,fusion,0.902,5.95
+test,neurosymbolique,résous le taquin 4x4 difficile avec les conflits linéaires,resoudre,resoudre,npuzzle,npuzzle,correcte,fusion,0.901,10.68
+test,neurosymbolique,trouve 24 avec 2 2 6 6,resoudre,resoudre,arithmetique,arithmetique,correcte,fusion,0.895,6.82
+test,neurosymbolique,combine 5 5 5 1 pour arriver à 24,resoudre,?,arithmetique,arithmetique,clarification,neuronal,0.283,6.64
+test,neurosymbolique,2x + 3 = 2x + 5,resoudre,resoudre,equation,equation,correcte,fusion,0.892,5.58
+test,neurosymbolique,quelle est la valeur de x si 4x - 8 = 2x ?,resoudre,resoudre,equation,equation,correcte,fusion,0.815,5.22
+test,neurosymbolique,Hanoï à 3 disques en largeur,resoudre,resoudre,hanoi,hanoi,correcte,fusion,0.897,8.31
+test,neurosymbolique,compare les algorithmes sur le jeu du 24,comparer,comparer,arithmetique,arithmetique,correcte,fusion,0.991,6.71
+test,neurosymbolique,compare les stratégies sur le labyrinthe à portails,comparer,comparer,labyrinthe,labyrinthe,correcte,fusion,0.999,11.89
+test,neurosymbolique,l'heuristique longitude est-elle consistante ?,verifier_heuristique,verifier_heuristique,navigation,navigation,correcte,fusion,0.71,12.59
+test,neurosymbolique,est-ce que conflits_lineaires surestime ?,verifier_heuristique,verifier_heuristique,npuzzle,npuzzle,correcte,fusion,0.697,7.74
+test,neurosymbolique,"lance une partie d'othello, c'est toi qui commences",partie_demarrer,partie_demarrer,othello,othello,erronee,regles,0.6,12.1
+test,neurosymbolique,j'ai envie d'une partie de tic tac toe facile,partie_demarrer,partie_demarrer,tictactoe,tictactoe,correcte,fusion,0.998,9.09
+test,neurosymbolique,un puissance 4 contre MCTS,partie_demarrer,jeu_match,puissance4,puissance4,erronee,fusion,0.839,7.47
+test,neurosymbolique,"au morpion après 1 5 9, que me conseilles-tu ?",jeu_conseil,jeu_conseil,tictactoe,tictactoe,correcte,fusion,0.914,9.29
+test,neurosymbolique,minimax vs aléatoire à othello,jeu_match,jeu_match,othello,othello,correcte,fusion,0.943,7.7
+test,neurosymbolique,tournoi de 4 parties au morpion entre q-learning et minimax,jeu_tournoi,jeu_tournoi,tictactoe,tictactoe,correcte,fusion,0.998,10.6
+test,neurosymbolique,fais apprendre le nim à l'agent par renforcement,rl_entrainer,rl_entrainer,nim,nim,correcte,fusion,0.94,9.84
+test,neurosymbolique,entraîne-toi au morpion avec 30000 parties,rl_entrainer,rl_entrainer,tictactoe,tictactoe,correcte,fusion,0.885,7.37
+test,neurosymbolique,montre-moi le contenu de ventes.xlsx,excel_lire,excel_lire,excel,excel,correcte,neuronal,0.44,8.42
+test,neurosymbolique,quelle est la quantité moyenne par mois dans ventes.xlsx ?,excel_calculer,excel_calculer,excel,excel,correcte,fusion,0.907,29.39
+test,neurosymbolique,prix minimum dans ventes.xlsx,excel_calculer,excel_calculer,excel,excel,correcte,fusion,0.919,24.94
+test,neurosymbolique,calcule les itinéraires de livraisons.xlsx,excel_itineraires,excel_itineraires,excel,excel,correcte,fusion,0.449,6.57
+test,neurosymbolique,explique l'approfondissement itératif,connaissances,connaissances,,,correcte,fusion,0.922,6.0
+test,neurosymbolique,pourquoi MCTS n'a pas besoin de fonction d'évaluation ?,connaissances,connaissances,,,correcte,fusion,0.919,8.84
+test,neurosymbolique,c'est quoi BM25,connaissances,connaissances,,,correcte,fusion,0.919,4.79
+test,neurosymbolique,retiens que mon examen est le 15 décembre,memoire_retenir,memoire_retenir,,,correcte,fusion,0.947,8.75
+test,neurosymbolique,je préfère le mode tree,memoire_retenir,memoire_retenir,,,correcte,fusion,1.0,9.29
+test,neurosymbolique,oublie mes préférences de stratégie,memoire_oublier,memoire_oublier,,,correcte,fusion,1.0,6.03
+test,neurosymbolique,bonjour AUSSI,salutation,salutation,,,correcte,fusion,0.847,4.45
+test,neurosymbolique,réserve-moi une table au restaurant,hors_domaine,hors_domaine,,,correcte,fusion,0.5,6.13
+test,neurosymbolique,quelle est la capitale de l'Australie ?,hors_domaine,hors_domaine,,,correcte,fusion,0.964,5.63
+test,neurosymbolique,traduis bonjour en espagnol,hors_domaine,salutation,,,erronee,fusion,0.643,5.83
+test,neurosymbolique,[suivi] et en largeur d'abord ?,resoudre,resoudre,,,correcte,contexte,0.95,0
+test,neurosymbolique,[suivi] même chose en tree search,resoudre,resoudre,,,correcte,contexte,0.95,0
+test,neurosymbolique,[suivi] compare les stratégies,comparer,comparer,,,correcte,contexte,0.95,0
+test,neurosymbolique,[suivi] et vers Gaspé ?,resoudre,resoudre,,,correcte,contexte,0.95,0
+test,neurosymbolique,[suivi] avec l'heuristique octile,resoudre,resoudre,,,correcte,contexte,0.95,0

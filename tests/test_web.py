@@ -34,10 +34,16 @@ class TestWebGameAPI(unittest.TestCase):
             return json.loads(response.read())
 
     def test_web_page_exposes_game_tab(self):
-        with urlopen(self.base_url) as response:
+        with urlopen(self.base_url + "/classique") as response:
             page = response.read().decode()
         self.assertIn("Jeux (TP2)", page)
         self.assertIn("/api/game/decide", page)
+
+    def test_assistant_et_aide(self):
+        with urlopen(self.base_url + "/") as response:
+            self.assertIn("/api/agent/chat", response.read().decode())
+        with urlopen(self.base_url + "/aide") as response:
+            self.assertIn("Comment demander", response.read().decode())
 
     def test_game_state_and_decision_routes(self):
         request = {"game": "tictactoe", "params": {}, "moves": []}

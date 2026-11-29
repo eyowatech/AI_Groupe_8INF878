@@ -174,6 +174,36 @@ class MCTSAgent(Agent):
         return Decision(r.action, game.action_to_str(r.action), who, self.kind, r.time_s, details, lines)
 
 
+class QLearningAgent(Agent):
+    """Joue la politique gloutonne d'une table Q apprise en auto-apprentissage."""
+    kind = "qlearning"
+
+    def __init__(self, episodes: int = 50_000):
+        self.episodes = episodes
+
+    def describe(self):
+        return f"qlearning(épisodes={self.episodes})"
+
+    def choose(self, game, state):
+        from .rl import learner_for
+        t0 = time.perf_counter()
+        learner, report = learner_for(game, self.episodes)
+        known = state in learner.q
+        row = learner.values(game, state)
+        a = learner.best_action(game, state)
+        who = game.player_to_str(game.to_move(state))
+        ranked = sorted(row.items(), key=lambda kv: -kv[1])
+        details = {"episodes_appris": learner.episodes, "etats_connus": len(learner.q), "etat_vu": known,
+                   "valeurs_q": [{"action": game.action_to_str(x), "q": round(v, 3)} for x, v in ranked]}
+        if report:
+            details["entrainement_s"] = round(report.time_s, 2)
+        lines = [f"politique apprise sur {learner.episodes:,} parties contre lui-même · {len(learner.q):,} états connus".replace(",", " "),
+                 ("état déjà rencontré" if known else "état jamais rencontré : coup par défaut"),
+                 "valeurs Q (gain espéré de " + who + ", entre -1 et 1) :",
+                 "  " + "  ".join(f"{game.action_to_str(x)}:{v:+.2f}" for x, v in ranked)]
+        return Decision(a, game.action_to_str(a), who, self.kind, time.perf_counter() - t0, details, lines)
+
+
 def _short(v: float) -> str:
     if v > 500:
         return f"+V{round(1000 - v)}"     # victoire forcée en n demi-coups
@@ -189,13 +219,14 @@ AGENT_KINDS = {
     "minimax": "Minimax à approfondissement itératif + alpha-bêta. Options : temps (s), profondeur, eval, alphabeta (oui/non)",
     "mcts": "Monte Carlo Tree Search (UCT). Options : temps (s), sims, c, graine",
     "aleatoire": "coup uniforme parmi les coups légaux. Options : graine",
+    "qlearning": "Q-learning tabulaire appris en jouant contre lui-même (petits jeux). Options : episodes",
     "humain": "coup saisi par l'utilisateur",
 }
 
 _KEYS = {"temps": "time_limit", "time": "time_limit", "profondeur": "max_depth", "depth": "max_depth",
          "eval": "evaluation", "evaluation": "evaluation", "alphabeta": "alpha_beta",
          "sims": "max_simulations", "simulations": "max_simulations", "c": "c",
-         "graine": "seed", "seed": "seed"}
+         "graine": "seed", "seed": "seed", "episodes": "episodes", "parties": "episodes"}
 
 
 def parse_spec(spec: str | dict) -> dict:
@@ -218,7 +249,7 @@ def parse_spec(spec: str | dict) -> dict:
                 v = None
             elif key == "alpha_beta":
                 v = v.lower() in ("oui", "true", "1", "yes")
-            elif key in ("max_depth", "max_simulations", "seed"):
+            elif key in ("max_depth", "max_simulations", "seed", "episodes"):
                 v = int(v)
             elif key in ("time_limit", "c"):
                 v = float(v)
@@ -235,6 +266,8 @@ def make_agent(spec: str | dict, ask: Callable | None = None) -> Agent:
         return MCTSAgent(**cfg)
     if kind == "aleatoire":
         return RandomAgent(**cfg)
+    if kind == "qlearning":
+        return QLearningAgent(**cfg)
     if ask is None:
         raise ValueError("L'agent humain a besoin d'une interface pour saisir les coups.")
     return ExternalAgent(ask)

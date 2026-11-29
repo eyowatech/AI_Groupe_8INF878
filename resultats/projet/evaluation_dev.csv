@@ -1,0 +1,265 @@
+jeu,config,message,attendu,obtenu,domaine_attendu,domaine_obtenu,verdict,source,confiance,latence_ms
+dev,regles,"Je pars de Rimouski, je dois être à Québec ce soir, par où je passe ?",resoudre,resoudre,navigation,navigation,correcte,regles,0.55,75.42
+dev,regles,chemin optimal entre Gatineau et Sherbrooke stp,resoudre,resoudre,navigation,navigation,correcte,regles,0.55,17.5
+dev,regles,comment je me rends a montreal en partant de chicoutimi,resoudre,resoudre,navigation,navigation,correcte,regles,0.55,22.82
+dev,regles,trajet jonquiere trois-rivieres avec le cout uniforme,resoudre,resoudre,navigation,navigation,correcte,regles,0.55,18.95
+dev,regles,Itinérère de Matanne à Gaspé,resoudre,resoudre,navigation,navigation,correcte,regles,0.55,18.95
+dev,regles,pour aller à Tadoussac depuis Alma ?,resoudre,resoudre,navigation,navigation,correcte,regles,0.55,17.96
+dev,regles,Combien de kilomètres séparent Québec de Rouyn-Noranda ?,resoudre,resoudre,navigation,navigation,correcte,regles,0.55,29.82
+dev,regles,route la plus courte Baie-Comeau Rimouski en BFS,resoudre,resoudre,navigation,navigation,correcte,regles,0.55,13.56
+dev,regles,je veux aller à Sherbrooke,?,?,navigation,navigation,correcte,regles,0.55,6.44
+dev,regles,itinéraire vers Toronto depuis Montréal,?,?,navigation,navigation,correcte,regles,0.55,9.41
+dev,regles,route de Montréal aux Îles-de-la-Madeleine,resoudre,resoudre,navigation,navigation,correcte,regles,0.55,10.62
+dev,regles,sors-moi de ce labyrinthe complexe avec a etoile,resoudre,resoudre,labyrinthe,labyrinthe,correcte,regles,0.55,17.14
+dev,regles,labyrinthe avec des portails en largeur d'abord,resoudre,resoudre,labyrinthe,labyrinthe,correcte,regles,0.55,15.56
+dev,regles,"le labyrinthe sans solution, tu peux le résoudre ?",resoudre,resoudre,labyrinthe,labyrinthe,correcte,regles,0.65,9.33
+dev,regles,trouve la sortie du dédale pondéré,resoudre,resoudre,labyrinthe,labyrinthe,correcte,regles,0.55,8.36
+dev,regles,labyrinthe en tree search avec glouton,resoudre,resoudre,labyrinthe,labyrinthe,correcte,regles,0.55,9.19
+dev,regles,remets ce taquin en ordre : 8 6 7 2 5 4 3 0 1,resoudre,resoudre,npuzzle,npuzzle,correcte,regles,0.55,9.17
+dev,regles,le 15-puzzle facile svp,resoudre,resoudre,npuzzle,npuzzle,correcte,regles,0.55,5.35
+dev,regles,"taquin difficile, heuristique des tuiles mal placées",resoudre,resoudre,npuzzle,npuzzle,correcte,regles,0.55,7.78
+dev,regles,est-ce que tu peux faire le puzzle insoluble ?,resoudre,resoudre,npuzzle,npuzzle,correcte,regles,0.55,8.02
+dev,regles,taquin 1 2 3 4 5 6 7 8 8,?,?,npuzzle,npuzzle,correcte,regles,0.55,4.22
+dev,regles,je dois faire 24 avec 4 7 8 8,resoudre,resoudre,arithmetique,arithmetique,correcte,regles,0.55,7.26
+dev,regles,avec 1 3 4 6 on peut obtenir 24 ?,resoudre,resoudre,arithmetique,arithmetique,correcte,regles,0.55,5.28
+dev,regles,"le compte est bon : 25 50 75 100 3 6, cible 952",resoudre,resoudre,arithmetique,arithmetique,correcte,regles,0.55,6.45
+dev,regles,jeu du 24,?,?,arithmetique,arithmetique,correcte,regles,0.4,2.97
+dev,regles,3x + 4 = 19,resoudre,resoudre,equation,equation,correcte,regles,0.55,5.24
+dev,regles,aide moi à isoler x dans 7x - 2 = 3x + 10,resoudre,resoudre,equation,equation,correcte,regles,0.55,8.88
+dev,regles,"x/4 - 1 = 2, combien vaut x ?",resoudre,resoudre,equation,equation,correcte,regles,0.55,6.29
+dev,regles,résous l'équation,?,?,equation,equation,correcte,regles,0.45,12.57
+dev,regles,tour de hanoi avec 6 disques,resoudre,resoudre,hanoi,hanoi,correcte,regles,0.55,16.49
+dev,regles,"Hanoï : quatre disques, quatre tiges",resoudre,resoudre,hanoi,hanoi,correcte,regles,0.55,11.48
+dev,regles,deplace les disques de hanoi en ucs,resoudre,resoudre,hanoi,hanoi,correcte,regles,0.55,5.62
+dev,regles,quelle méthode de recherche est la plus efficace sur le taquin moyen ?,comparer,comparer,npuzzle,npuzzle,correcte,regles,1.0,16.83
+dev,regles,compare tout sur le labyrinthe moyen,comparer,comparer,labyrinthe,labyrinthe,correcte,regles,1.0,8.4
+dev,regles,benchmark des algos pour hanoi,comparer,comparer,hanoi,hanoi,correcte,regles,1.0,11.62
+dev,regles,vol_oiseau_x2 surestime-t-elle les distances ?,verifier_heuristique,verifier_heuristique,navigation,navigation,correcte,regles,0.765,14.71
+dev,regles,la distance de manhattan est-elle admissible pour le taquin ?,verifier_heuristique,verifier_heuristique,npuzzle,npuzzle,correcte,regles,0.765,17.93
+dev,regles,verifie que plus_grand_mal_place est consistante,verifier_heuristique,verifier_heuristique,hanoi,hanoi,correcte,regles,0.765,14.34
+dev,regles,manhattan_naif est-elle admissible avec les portails ?,verifier_heuristique,verifier_heuristique,labyrinthe,labyrinthe,correcte,regles,0.765,26.0
+dev,regles,on se fait un morpion ?,partie_demarrer,partie_demarrer,tictactoe,tictactoe,correcte,regles,0.845,10.27
+dev,regles,"partie de puissance 4, mode difficile",partie_demarrer,partie_demarrer,puissance4,puissance4,correcte,regles,0.6,7.27
+dev,regles,je veux t'affronter à othello,partie_demarrer,partie_demarrer,othello,othello,correcte,regles,0.845,5.58
+dev,regles,une partie de nim avec les tas 2 5 7,partie_demarrer,partie_demarrer,nim,nim,correcte,regles,0.845,5.74
+dev,regles,joue au morpion contre moi avec le q-learning,partie_demarrer,?,tictactoe,tictactoe,clarification,regles,0.63,13.56
+dev,regles,"au puissance 4 après 4 4 3 3, je joue quoi ?",jeu_conseil,jeu_conseil,puissance4,puissance4,correcte,regles,1.0,18.22
+dev,regles,meilleur coup au morpion apres 5 1,jeu_conseil,jeu_conseil,tictactoe,tictactoe,correcte,regles,0.765,9.58
+dev,regles,"mcts contre minimax au puissance 4, qui gagne ?",jeu_match,jeu_match,puissance4,puissance4,correcte,regles,0.7,18.86
+dev,regles,fais s'affronter l'aléatoire et minimax au morpion,jeu_match,partie_demarrer,tictactoe,tictactoe,erronee,regles,0.6,12.08
+dev,regles,organise 8 parties entre minimax et mcts à othello,jeu_tournoi,jeu_tournoi,othello,othello,correcte,regles,0.9,8.87
+dev,regles,tournoi de nim,jeu_tournoi,jeu_tournoi,nim,nim,correcte,regles,0.9,3.91
+dev,regles,joue,?,hors_domaine,,,erronee,fusion,0.0,2.99
+dev,regles,apprends le morpion tout seul par renforcement,rl_entrainer,rl_entrainer,tictactoe,tictactoe,correcte,regles,0.91,8.56
+dev,regles,lance 20000 parties d'entraînement q-learning au nim,rl_entrainer,rl_entrainer,nim,nim,correcte,regles,0.91,6.75
+dev,regles,entraine le q-learning au puissance 4,?,?,puissance4,tictactoe,correcte,regles,0.318,4.75
+dev,regles,ouvre le classeur ventes,excel_lire,excel_lire,excel,excel,correcte,regles,0.54,6.85
+dev,regles,quelles colonnes y a-t-il dans livraisons.xlsx ?,excel_lire,excel_lire,excel,excel,correcte,regles,0.78,8.68
+dev,regles,moyenne du prix dans ventes.xlsx,excel_calculer,excel_calculer,excel,excel,correcte,regles,0.585,26.12
+dev,regles,total des quantités vendues par produit dans ventes.xlsx,excel_calculer,excel_calculer,excel,excel,correcte,regles,0.585,28.68
+dev,regles,combien de colis au maximum dans livraisons.xlsx,excel_calculer,excel_calculer,excel,excel,correcte,regles,0.585,16.25
+dev,regles,ajoute une colonne Revenu = Prix * Quantité dans ventes.xlsx,excel_colonne,excel_colonne,excel,excel,correcte,regles,0.9,10.23
+dev,regles,remplis les distances de chaque livraison du fichier livraisons.xlsx,excel_itineraires,excel_itineraires,excel,excel,correcte,regles,1.0,9.37
+dev,regles,planifie les trajets du classeur livraisons,excel_itineraires,excel_itineraires,excel,excel,correcte,regles,1.0,6.68
+dev,regles,calcule la somme dans inventaire.xlsx,?,?,excel,excel,correcte,regles,0.585,8.08
+dev,regles,c'est quoi la différence entre UCS et A* ?,connaissances,connaissances,,,correcte,regles,0.845,5.94
+dev,regles,pourquoi l'élagage alpha-bêta ne change pas le résultat de minimax,connaissances,connaissances,,,correcte,regles,0.585,8.03
+dev,regles,explique moi la formule UCB1,connaissances,connaissances,,,correcte,regles,0.585,4.45
+dev,regles,à quoi sert une table Q ?,connaissances,connaissances,,,correcte,regles,0.585,4.99
+dev,regles,qu'est-ce qu'une heuristique consistante,connaissances,connaissances,,,correcte,regles,0.585,6.26
+dev,regles,comment AUSSI évite les hallucinations ?,connaissances,connaissances,,,correcte,regles,0.45,5.25
+dev,regles,c koi le graph search,connaissances,hors_domaine,,,erronee,fusion,0.0,4.04
+dev,regles,"moi c'est Doriane, appelle-moi comme ça",memoire_retenir,memoire_retenir,,,correcte,regles,1.0,7.92
+dev,regles,je vis à Rimouski,memoire_retenir,memoire_retenir,,,correcte,regles,0.81,4.58
+dev,regles,utilise toujours A* par défaut,memoire_retenir,memoire_retenir,,,correcte,regles,0.81,8.39
+dev,regles,je préfère affronter MCTS,memoire_retenir,memoire_retenir,,,correcte,regles,0.81,8.3
+dev,regles,tu te souviens de mes préférences ?,memoire_consulter,memoire_consulter,,,correcte,regles,1.0,3.86
+dev,regles,efface tout ce que tu sais sur moi,memoire_oublier,memoire_oublier,,,correcte,regles,0.9,5.27
+dev,regles,qu'est-ce que tu sais faire au juste ?,aide,aide,,,correcte,regles,0.9,5.6
+dev,regles,salut !,salutation,salutation,,,correcte,regles,0.45,2.72
+dev,regles,merci beaucoup,salutation,salutation,,,correcte,regles,0.45,3.63
+dev,regles,quel temps fera-t-il à Chicoutimi demain ?,hors_domaine,hors_domaine,,,correcte,fusion,0.0,5.59
+dev,regles,écris-moi une chanson,hors_domaine,hors_domaine,,,correcte,fusion,0.0,3.68
+dev,regles,achète des actions Tesla,hors_domaine,hors_domaine,,,correcte,fusion,0.0,4.59
+dev,regles,donne moi le score du canadien hier soir,hors_domaine,hors_domaine,,,correcte,fusion,0.0,5.6
+dev,regles,[suivi] et en largeur d'abord ?,resoudre,resoudre,,,correcte,contexte,0.95,0
+dev,regles,[suivi] même chose en tree search,resoudre,resoudre,,,correcte,contexte,0.95,0
+dev,regles,[suivi] compare les stratégies,comparer,comparer,,,correcte,contexte,0.95,0
+dev,regles,[suivi] et vers Gaspé ?,resoudre,resoudre,,,correcte,contexte,0.95,0
+dev,regles,[suivi] avec l'heuristique octile,resoudre,resoudre,,,correcte,contexte,0.95,0
+dev,neuronal,"Je pars de Rimouski, je dois être à Québec ce soir, par où je passe ?",resoudre,resoudre,navigation,navigation,correcte,neuronal,0.462,24.92
+dev,neuronal,chemin optimal entre Gatineau et Sherbrooke stp,resoudre,resoudre,navigation,navigation,correcte,neuronal,0.99,3.82
+dev,neuronal,comment je me rends a montreal en partant de chicoutimi,resoudre,resoudre,navigation,navigation,correcte,neuronal,0.98,4.52
+dev,neuronal,trajet jonquiere trois-rivieres avec le cout uniforme,resoudre,resoudre,navigation,navigation,correcte,neuronal,0.996,4.12
+dev,neuronal,Itinérère de Matanne à Gaspé,resoudre,resoudre,navigation,navigation,correcte,neuronal,0.93,4.24
+dev,neuronal,pour aller à Tadoussac depuis Alma ?,resoudre,resoudre,navigation,navigation,correcte,neuronal,0.994,4.58
+dev,neuronal,Combien de kilomètres séparent Québec de Rouyn-Noranda ?,resoudre,resoudre,navigation,navigation,correcte,neuronal,0.749,5.94
+dev,neuronal,route la plus courte Baie-Comeau Rimouski en BFS,resoudre,resoudre,navigation,navigation,correcte,neuronal,0.989,3.84
+dev,neuronal,je veux aller à Sherbrooke,?,?,navigation,navigation,correcte,neuronal,0.925,1.85
+dev,neuronal,itinéraire vers Toronto depuis Montréal,?,?,navigation,navigation,correcte,neuronal,0.98,2.92
+dev,neuronal,route de Montréal aux Îles-de-la-Madeleine,resoudre,resoudre,navigation,navigation,correcte,neuronal,0.771,2.68
+dev,neuronal,sors-moi de ce labyrinthe complexe avec a etoile,resoudre,resoudre,labyrinthe,labyrinthe,correcte,neuronal,0.998,7.21
+dev,neuronal,labyrinthe avec des portails en largeur d'abord,resoudre,resoudre,labyrinthe,labyrinthe,correcte,neuronal,0.996,4.59
+dev,neuronal,"le labyrinthe sans solution, tu peux le résoudre ?",resoudre,resoudre,labyrinthe,labyrinthe,correcte,neuronal,0.99,2.05
+dev,neuronal,trouve la sortie du dédale pondéré,resoudre,resoudre,labyrinthe,labyrinthe,correcte,neuronal,0.884,3.12
+dev,neuronal,labyrinthe en tree search avec glouton,resoudre,resoudre,labyrinthe,labyrinthe,correcte,neuronal,0.99,1.34
+dev,neuronal,remets ce taquin en ordre : 8 6 7 2 5 4 3 0 1,resoudre,resoudre,npuzzle,npuzzle,correcte,neuronal,0.975,1.63
+dev,neuronal,le 15-puzzle facile svp,resoudre,resoudre,npuzzle,npuzzle,correcte,neuronal,0.997,1.89
+dev,neuronal,"taquin difficile, heuristique des tuiles mal placées",resoudre,verifier_heuristique,npuzzle,npuzzle,erronee,neuronal,0.633,1.25
+dev,neuronal,est-ce que tu peux faire le puzzle insoluble ?,resoudre,resoudre,npuzzle,npuzzle,correcte,neuronal,0.565,1.31
+dev,neuronal,taquin 1 2 3 4 5 6 7 8 8,?,?,npuzzle,npuzzle,correcte,neuronal,0.997,1.06
+dev,neuronal,je dois faire 24 avec 4 7 8 8,resoudre,resoudre,arithmetique,arithmetique,correcte,neuronal,0.966,2.75
+dev,neuronal,avec 1 3 4 6 on peut obtenir 24 ?,resoudre,resoudre,arithmetique,arithmetique,correcte,neuronal,0.993,1.66
+dev,neuronal,"le compte est bon : 25 50 75 100 3 6, cible 952",resoudre,resoudre,arithmetique,arithmetique,correcte,neuronal,0.992,1.54
+dev,neuronal,jeu du 24,?,?,arithmetique,arithmetique,correcte,neuronal,0.954,1.1
+dev,neuronal,3x + 4 = 19,resoudre,resoudre,equation,equation,correcte,neuronal,0.447,2.68
+dev,neuronal,aide moi à isoler x dans 7x - 2 = 3x + 10,resoudre,resoudre,equation,equation,correcte,neuronal,0.546,1.78
+dev,neuronal,"x/4 - 1 = 2, combien vaut x ?",resoudre,resoudre,equation,equation,correcte,neuronal,0.876,1.34
+dev,neuronal,résous l'équation,?,?,equation,equation,correcte,neuronal,0.992,1.11
+dev,neuronal,tour de hanoi avec 6 disques,resoudre,resoudre,hanoi,hanoi,correcte,neuronal,1.0,2.37
+dev,neuronal,"Hanoï : quatre disques, quatre tiges",resoudre,resoudre,hanoi,hanoi,correcte,neuronal,0.925,1.72
+dev,neuronal,deplace les disques de hanoi en ucs,resoudre,resoudre,hanoi,hanoi,correcte,neuronal,0.998,1.52
+dev,neuronal,quelle méthode de recherche est la plus efficace sur le taquin moyen ?,comparer,resoudre,npuzzle,npuzzle,erronee,neuronal,0.912,2.48
+dev,neuronal,compare tout sur le labyrinthe moyen,comparer,comparer,labyrinthe,labyrinthe,correcte,neuronal,0.87,2.59
+dev,neuronal,benchmark des algos pour hanoi,comparer,comparer,hanoi,hanoi,correcte,neuronal,0.916,1.74
+dev,neuronal,vol_oiseau_x2 surestime-t-elle les distances ?,verifier_heuristique,verifier_heuristique,navigation,navigation,correcte,neuronal,0.968,3.97
+dev,neuronal,la distance de manhattan est-elle admissible pour le taquin ?,verifier_heuristique,verifier_heuristique,npuzzle,npuzzle,correcte,neuronal,0.937,1.7
+dev,neuronal,verifie que plus_grand_mal_place est consistante,verifier_heuristique,verifier_heuristique,hanoi,hanoi,correcte,neuronal,0.99,1.24
+dev,neuronal,manhattan_naif est-elle admissible avec les portails ?,verifier_heuristique,verifier_heuristique,labyrinthe,npuzzle,erronee,neuronal,0.524,1.57
+dev,neuronal,on se fait un morpion ?,partie_demarrer,?,tictactoe,tictactoe,clarification,neuronal,0.249,0.91
+dev,neuronal,"partie de puissance 4, mode difficile",partie_demarrer,partie_demarrer,puissance4,puissance4,correcte,neuronal,0.975,4.38
+dev,neuronal,je veux t'affronter à othello,partie_demarrer,?,othello,othello,clarification,neuronal,0.328,0.99
+dev,neuronal,une partie de nim avec les tas 2 5 7,partie_demarrer,partie_demarrer,nim,nim,correcte,neuronal,0.889,2.14
+dev,neuronal,joue au morpion contre moi avec le q-learning,partie_demarrer,partie_demarrer,tictactoe,tictactoe,correcte,neuronal,0.875,1.27
+dev,neuronal,"au puissance 4 après 4 4 3 3, je joue quoi ?",jeu_conseil,?,puissance4,puissance4,clarification,neuronal,0.455,1.27
+dev,neuronal,meilleur coup au morpion apres 5 1,jeu_conseil,jeu_conseil,tictactoe,tictactoe,correcte,neuronal,0.997,2.03
+dev,neuronal,"mcts contre minimax au puissance 4, qui gagne ?",jeu_match,jeu_match,puissance4,puissance4,correcte,neuronal,0.984,1.98
+dev,neuronal,fais s'affronter l'aléatoire et minimax au morpion,jeu_match,jeu_match,tictactoe,tictactoe,correcte,neuronal,0.989,1.6
+dev,neuronal,organise 8 parties entre minimax et mcts à othello,jeu_tournoi,jeu_tournoi,othello,othello,correcte,neuronal,0.877,1.65
+dev,neuronal,tournoi de nim,jeu_tournoi,jeu_tournoi,nim,nim,correcte,neuronal,0.996,0.83
+dev,neuronal,joue,?,partie_demarrer,,othello,erronee,neuronal,0.44,0.86
+dev,neuronal,apprends le morpion tout seul par renforcement,rl_entrainer,rl_entrainer,tictactoe,tictactoe,correcte,neuronal,0.987,1.62
+dev,neuronal,lance 20000 parties d'entraînement q-learning au nim,rl_entrainer,rl_entrainer,nim,nim,correcte,neuronal,0.918,1.45
+dev,neuronal,entraine le q-learning au puissance 4,?,?,puissance4,nim,correcte,neuronal,0.282,1.03
+dev,neuronal,ouvre le classeur ventes,excel_lire,excel_lire,excel,excel,correcte,neuronal,0.998,2.38
+dev,neuronal,quelles colonnes y a-t-il dans livraisons.xlsx ?,excel_lire,excel_lire,excel,excel,correcte,neuronal,0.481,1.23
+dev,neuronal,moyenne du prix dans ventes.xlsx,excel_calculer,excel_calculer,excel,excel,correcte,neuronal,0.994,21.14
+dev,neuronal,total des quantités vendues par produit dans ventes.xlsx,excel_calculer,excel_calculer,excel,excel,correcte,neuronal,0.988,21.15
+dev,neuronal,combien de colis au maximum dans livraisons.xlsx,excel_calculer,excel_calculer,excel,excel,correcte,neuronal,0.977,10.66
+dev,neuronal,ajoute une colonne Revenu = Prix * Quantité dans ventes.xlsx,excel_colonne,excel_colonne,excel,excel,correcte,neuronal,0.997,2.35
+dev,neuronal,remplis les distances de chaque livraison du fichier livraisons.xlsx,excel_itineraires,excel_itineraires,excel,excel,correcte,neuronal,0.999,1.64
+dev,neuronal,planifie les trajets du classeur livraisons,excel_itineraires,excel_itineraires,excel,excel,correcte,neuronal,0.993,1.28
+dev,neuronal,calcule la somme dans inventaire.xlsx,?,?,excel,excel,correcte,neuronal,0.827,3.04
+dev,neuronal,c'est quoi la différence entre UCS et A* ?,connaissances,connaissances,,,correcte,neuronal,0.997,1.18
+dev,neuronal,pourquoi l'élagage alpha-bêta ne change pas le résultat de minimax,connaissances,connaissances,,,correcte,neuronal,0.987,1.1
+dev,neuronal,explique moi la formule UCB1,connaissances,connaissances,,,correcte,neuronal,0.999,0.65
+dev,neuronal,à quoi sert une table Q ?,connaissances,connaissances,,,correcte,neuronal,0.926,0.69
+dev,neuronal,qu'est-ce qu'une heuristique consistante,connaissances,connaissances,,,correcte,neuronal,0.952,1.04
+dev,neuronal,comment AUSSI évite les hallucinations ?,connaissances,?,,navigation,clarification,neuronal,0.193,0.8
+dev,neuronal,c koi le graph search,connaissances,connaissances,,,correcte,neuronal,0.991,3.92
+dev,neuronal,"moi c'est Doriane, appelle-moi comme ça",memoire_retenir,memoire_retenir,,,correcte,neuronal,0.546,2.21
+dev,neuronal,je vis à Rimouski,memoire_retenir,?,,navigation,clarification,neuronal,0.74,1.42
+dev,neuronal,utilise toujours A* par défaut,memoire_retenir,memoire_retenir,,,correcte,neuronal,0.997,16.28
+dev,neuronal,je préfère affronter MCTS,memoire_retenir,memoire_retenir,,,correcte,neuronal,0.971,4.63
+dev,neuronal,tu te souviens de mes préférences ?,memoire_consulter,memoire_consulter,,,correcte,neuronal,0.971,0.86
+dev,neuronal,efface tout ce que tu sais sur moi,memoire_oublier,memoire_oublier,,,correcte,neuronal,0.705,1.5
+dev,neuronal,qu'est-ce que tu sais faire au juste ?,aide,connaissances,,,erronee,neuronal,0.9,0.88
+dev,neuronal,salut !,salutation,salutation,,,correcte,neuronal,0.998,0.42
+dev,neuronal,merci beaucoup,salutation,salutation,,,correcte,neuronal,1.0,0.49
+dev,neuronal,quel temps fera-t-il à Chicoutimi demain ?,hors_domaine,?,,navigation,clarification,neuronal,0.348,0.82
+dev,neuronal,écris-moi une chanson,hors_domaine,hors_domaine,,,correcte,neuronal,0.863,0.6
+dev,neuronal,achète des actions Tesla,hors_domaine,?,,,clarification,neuronal,0.193,0.56
+dev,neuronal,donne moi le score du canadien hier soir,hors_domaine,?,,,clarification,neuronal,0.229,0.8
+dev,neuronal,[suivi] et en largeur d'abord ?,resoudre,?,,,clarification,neuronal,0.317,0
+dev,neuronal,[suivi] même chose en tree search,resoudre,connaissances,,,erronee,neuronal,0.882,0
+dev,neuronal,[suivi] compare les stratégies,comparer,comparer,,arithmetique,erronee,neuronal,0.519,0
+dev,neuronal,[suivi] et vers Gaspé ?,resoudre,?,,navigation,clarification,neuronal,0.961,0
+dev,neuronal,[suivi] avec l'heuristique octile,resoudre,verifier_heuristique,,labyrinthe,erronee,neuronal,0.971,0
+dev,neurosymbolique,"Je pars de Rimouski, je dois être à Québec ce soir, par où je passe ?",resoudre,resoudre,navigation,navigation,correcte,regles,0.55,47.55
+dev,neurosymbolique,chemin optimal entre Gatineau et Sherbrooke stp,resoudre,resoudre,navigation,navigation,correcte,fusion,0.898,9.6
+dev,neurosymbolique,comment je me rends a montreal en partant de chicoutimi,resoudre,resoudre,navigation,navigation,correcte,fusion,0.893,10.4
+dev,neurosymbolique,trajet jonquiere trois-rivieres avec le cout uniforme,resoudre,resoudre,navigation,navigation,correcte,fusion,0.901,10.47
+dev,neurosymbolique,Itinérère de Matanne à Gaspé,resoudre,resoudre,navigation,navigation,correcte,fusion,0.871,9.91
+dev,neurosymbolique,pour aller à Tadoussac depuis Alma ?,resoudre,resoudre,navigation,navigation,correcte,fusion,0.9,9.19
+dev,neurosymbolique,Combien de kilomètres séparent Québec de Rouyn-Noranda ?,resoudre,resoudre,navigation,navigation,correcte,fusion,0.789,15.6
+dev,neurosymbolique,route la plus courte Baie-Comeau Rimouski en BFS,resoudre,resoudre,navigation,navigation,correcte,fusion,0.897,9.47
+dev,neurosymbolique,je veux aller à Sherbrooke,?,?,navigation,navigation,correcte,fusion,0.868,5.42
+dev,neurosymbolique,itinéraire vers Toronto depuis Montréal,?,?,navigation,navigation,correcte,fusion,0.893,9.26
+dev,neurosymbolique,route de Montréal aux Îles-de-la-Madeleine,resoudre,resoudre,navigation,navigation,correcte,fusion,0.798,6.67
+dev,neurosymbolique,sors-moi de ce labyrinthe complexe avec a etoile,resoudre,resoudre,labyrinthe,labyrinthe,correcte,fusion,0.902,14.95
+dev,neurosymbolique,labyrinthe avec des portails en largeur d'abord,resoudre,resoudre,labyrinthe,labyrinthe,correcte,fusion,0.901,11.09
+dev,neurosymbolique,"le labyrinthe sans solution, tu peux le résoudre ?",resoudre,resoudre,labyrinthe,labyrinthe,correcte,fusion,0.953,9.06
+dev,neurosymbolique,trouve la sortie du dédale pondéré,resoudre,resoudre,labyrinthe,labyrinthe,correcte,fusion,0.85,7.75
+dev,neurosymbolique,labyrinthe en tree search avec glouton,resoudre,resoudre,labyrinthe,labyrinthe,correcte,fusion,0.898,7.0
+dev,neurosymbolique,remets ce taquin en ordre : 8 6 7 2 5 4 3 0 1,resoudre,resoudre,npuzzle,npuzzle,correcte,fusion,0.891,7.28
+dev,neurosymbolique,le 15-puzzle facile svp,resoudre,resoudre,npuzzle,npuzzle,correcte,fusion,0.901,5.05
+dev,neurosymbolique,"taquin difficile, heuristique des tuiles mal placées",resoudre,resoudre,npuzzle,npuzzle,correcte,fusion,0.602,7.23
+dev,neurosymbolique,est-ce que tu peux faire le puzzle insoluble ?,resoudre,resoudre,npuzzle,npuzzle,correcte,fusion,0.697,8.95
+dev,neurosymbolique,taquin 1 2 3 4 5 6 7 8 8,?,?,npuzzle,npuzzle,correcte,fusion,0.901,4.68
+dev,neurosymbolique,je dois faire 24 avec 4 7 8 8,resoudre,resoudre,arithmetique,arithmetique,correcte,fusion,0.887,8.24
+dev,neurosymbolique,avec 1 3 4 6 on peut obtenir 24 ?,resoudre,resoudre,arithmetique,arithmetique,correcte,fusion,0.899,6.2
+dev,neurosymbolique,"le compte est bon : 25 50 75 100 3 6, cible 952",resoudre,resoudre,arithmetique,arithmetique,correcte,fusion,0.899,6.76
+dev,neurosymbolique,jeu du 24,?,?,arithmetique,arithmetique,correcte,fusion,0.799,4.69
+dev,neurosymbolique,3x + 4 = 19,resoudre,resoudre,equation,equation,correcte,fusion,0.632,5.48
+dev,neurosymbolique,aide moi à isoler x dans 7x - 2 = 3x + 10,resoudre,resoudre,equation,equation,correcte,regles,0.55,7.11
+dev,neurosymbolique,"x/4 - 1 = 2, combien vaut x ?",resoudre,resoudre,equation,equation,correcte,fusion,0.846,5.94
+dev,neurosymbolique,résous l'équation,?,?,equation,equation,correcte,fusion,0.844,6.59
+dev,neurosymbolique,tour de hanoi avec 6 disques,resoudre,resoudre,hanoi,hanoi,correcte,fusion,0.902,7.82
+dev,neurosymbolique,"Hanoï : quatre disques, quatre tiges",resoudre,resoudre,hanoi,hanoi,correcte,fusion,0.868,8.86
+dev,neurosymbolique,deplace les disques de hanoi en ucs,resoudre,resoudre,hanoi,hanoi,correcte,fusion,0.902,7.52
+dev,neurosymbolique,quelle méthode de recherche est la plus efficace sur le taquin moyen ?,comparer,comparer,npuzzle,npuzzle,correcte,fusion,0.709,9.96
+dev,neurosymbolique,compare tout sur le labyrinthe moyen,comparer,comparer,labyrinthe,labyrinthe,correcte,fusion,1.0,8.85
+dev,neurosymbolique,benchmark des algos pour hanoi,comparer,comparer,hanoi,hanoi,correcte,fusion,0.98,9.03
+dev,neurosymbolique,vol_oiseau_x2 surestime-t-elle les distances ?,verifier_heuristique,verifier_heuristique,navigation,navigation,correcte,fusion,0.995,10.83
+dev,neurosymbolique,la distance de manhattan est-elle admissible pour le taquin ?,verifier_heuristique,verifier_heuristique,npuzzle,npuzzle,correcte,fusion,0.992,9.04
+dev,neurosymbolique,verifie que plus_grand_mal_place est consistante,verifier_heuristique,verifier_heuristique,hanoi,hanoi,correcte,fusion,0.995,11.74
+dev,neurosymbolique,manhattan_naif est-elle admissible avec les portails ?,verifier_heuristique,verifier_heuristique,labyrinthe,labyrinthe,correcte,fusion,0.685,13.46
+dev,neurosymbolique,on se fait un morpion ?,partie_demarrer,partie_demarrer,tictactoe,tictactoe,correcte,fusion,0.576,9.86
+dev,neurosymbolique,"partie de puissance 4, mode difficile",partie_demarrer,partie_demarrer,puissance4,puissance4,correcte,fusion,0.919,11.95
+dev,neurosymbolique,je veux t'affronter à othello,partie_demarrer,partie_demarrer,othello,othello,correcte,fusion,0.7,5.1
+dev,neurosymbolique,une partie de nim avec les tas 2 5 7,partie_demarrer,partie_demarrer,nim,nim,correcte,fusion,0.985,14.24
+dev,neurosymbolique,joue au morpion contre moi avec le q-learning,partie_demarrer,partie_demarrer,tictactoe,tictactoe,correcte,fusion,0.865,14.44
+dev,neurosymbolique,"au puissance 4 après 4 4 3 3, je joue quoi ?",jeu_conseil,jeu_conseil,puissance4,puissance4,correcte,fusion,0.87,7.54
+dev,neurosymbolique,meilleur coup au morpion apres 5 1,jeu_conseil,jeu_conseil,tictactoe,tictactoe,correcte,fusion,0.999,9.23
+dev,neurosymbolique,"mcts contre minimax au puissance 4, qui gagne ?",jeu_match,jeu_match,puissance4,puissance4,correcte,fusion,0.978,14.43
+dev,neurosymbolique,fais s'affronter l'aléatoire et minimax au morpion,jeu_match,jeu_match,tictactoe,tictactoe,correcte,fusion,0.447,9.57
+dev,neurosymbolique,organise 8 parties entre minimax et mcts à othello,jeu_tournoi,jeu_tournoi,othello,othello,correcte,fusion,0.96,8.79
+dev,neurosymbolique,tournoi de nim,jeu_tournoi,jeu_tournoi,nim,nim,correcte,fusion,0.999,5.08
+dev,neurosymbolique,joue,?,?,,othello,correcte,neuronal,0.175,3.79
+dev,neurosymbolique,apprends le morpion tout seul par renforcement,rl_entrainer,rl_entrainer,tictactoe,tictactoe,correcte,fusion,0.994,10.46
+dev,neurosymbolique,lance 20000 parties d'entraînement q-learning au nim,rl_entrainer,rl_entrainer,nim,nim,correcte,fusion,0.989,8.82
+dev,neurosymbolique,entraine le q-learning au puissance 4,?,?,puissance4,nim,correcte,fusion,0.368,5.9
+dev,neurosymbolique,ouvre le classeur ventes,excel_lire,excel_lire,excel,excel,correcte,fusion,0.896,6.9
+dev,neurosymbolique,quelles colonnes y a-t-il dans livraisons.xlsx ?,excel_lire,excel_lire,excel,excel,correcte,fusion,0.795,12.36
+dev,neurosymbolique,moyenne du prix dans ventes.xlsx,excel_calculer,excel_calculer,excel,excel,correcte,fusion,0.919,28.14
+dev,neurosymbolique,total des quantités vendues par produit dans ventes.xlsx,excel_calculer,excel_calculer,excel,excel,correcte,fusion,0.916,31.91
+dev,neurosymbolique,combien de colis au maximum dans livraisons.xlsx,excel_calculer,excel_calculer,excel,excel,correcte,fusion,0.911,18.48
+dev,neurosymbolique,ajoute une colonne Revenu = Prix * Quantité dans ventes.xlsx,excel_colonne,excel_colonne,excel,excel,correcte,fusion,1.0,12.53
+dev,neurosymbolique,remplis les distances de chaque livraison du fichier livraisons.xlsx,excel_itineraires,excel_itineraires,excel,excel,correcte,fusion,1.0,11.08
+dev,neurosymbolique,planifie les trajets du classeur livraisons,excel_itineraires,excel_itineraires,excel,excel,correcte,fusion,1.0,7.98
+dev,neurosymbolique,calcule la somme dans inventaire.xlsx,?,?,excel,excel,correcte,fusion,0.843,10.12
+dev,neurosymbolique,c'est quoi la différence entre UCS et A* ?,connaissances,connaissances,,,correcte,fusion,1.0,10.67
+dev,neurosymbolique,pourquoi l'élagage alpha-bêta ne change pas le résultat de minimax,connaissances,connaissances,,,correcte,fusion,0.916,12.24
+dev,neurosymbolique,explique moi la formule UCB1,connaissances,connaissances,,,correcte,fusion,0.921,6.28
+dev,neurosymbolique,à quoi sert une table Q ?,connaissances,connaissances,,,correcte,fusion,0.888,7.12
+dev,neurosymbolique,qu'est-ce qu'une heuristique consistante,connaissances,connaissances,,,correcte,fusion,0.9,7.77
+dev,neurosymbolique,comment AUSSI évite les hallucinations ?,connaissances,connaissances,,,correcte,regles,0.45,6.1
+dev,neurosymbolique,c koi le graph search,connaissances,connaissances,,,correcte,neuronal,0.446,6.68
+dev,neurosymbolique,"moi c'est Doriane, appelle-moi comme ça",memoire_retenir,memoire_retenir,,,correcte,fusion,0.946,10.15
+dev,neurosymbolique,je vis à Rimouski,memoire_retenir,memoire_retenir,,,correcte,fusion,0.453,6.04
+dev,neurosymbolique,utilise toujours A* par défaut,memoire_retenir,memoire_retenir,,,correcte,fusion,1.0,16.84
+dev,neurosymbolique,je préfère affronter MCTS,memoire_retenir,memoire_retenir,,,correcte,fusion,1.0,7.78
+dev,neurosymbolique,tu te souviens de mes préférences ?,memoire_consulter,memoire_consulter,,,correcte,fusion,1.0,5.49
+dev,neurosymbolique,efface tout ce que tu sais sur moi,memoire_oublier,memoire_oublier,,,correcte,fusion,0.962,7.96
+dev,neurosymbolique,qu'est-ce que tu sais faire au juste ?,aide,aide,,,correcte,fusion,0.67,10.56
+dev,neurosymbolique,salut !,salutation,salutation,,,correcte,fusion,0.847,4.04
+dev,neurosymbolique,merci beaucoup,salutation,salutation,,,correcte,fusion,0.847,5.65
+dev,neurosymbolique,quel temps fera-t-il à Chicoutimi demain ?,hors_domaine,hors_domaine,,,correcte,fusion,0.822,8.89
+dev,neurosymbolique,écris-moi une chanson,hors_domaine,hors_domaine,,,correcte,fusion,0.863,4.78
+dev,neurosymbolique,achète des actions Tesla,hors_domaine,hors_domaine,,,correcte,fusion,0.733,8.46
+dev,neurosymbolique,donne moi le score du canadien hier soir,hors_domaine,hors_domaine,,,correcte,fusion,0.986,6.99
+dev,neurosymbolique,[suivi] et en largeur d'abord ?,resoudre,resoudre,,,correcte,contexte,0.95,0
+dev,neurosymbolique,[suivi] même chose en tree search,resoudre,resoudre,,,correcte,contexte,0.95,0
+dev,neurosymbolique,[suivi] compare les stratégies,comparer,comparer,,,correcte,contexte,0.95,0
+dev,neurosymbolique,[suivi] et vers Gaspé ?,resoudre,resoudre,,,correcte,contexte,0.95,0
+dev,neurosymbolique,[suivi] avec l'heuristique octile,resoudre,resoudre,,,correcte,contexte,0.95,0

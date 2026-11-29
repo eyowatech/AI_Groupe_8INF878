@@ -11,7 +11,7 @@ Ajouter un problème = l'enregistrer dans PROBLEMS ; rien d'autre ne change.
 from __future__ import annotations
 
 from .core import search, check_heuristic, Limits, STRATEGIES, MODES
-from .problems import maze, navigation, npuzzle, arithmetic, equation
+from .problems import maze, navigation, npuzzle, arithmetic, equation, hanoi
 
 PROBLEMS = {
     "labyrinthe": {
@@ -58,6 +58,15 @@ PROBLEMS = {
         "params": {
             "preset": {"type": "string", "enum": list(equation.PRESETS), "default": "simple", "description": "instance prédéfinie"},
             "equation": {"type": "string", "description": "équation, ex. '5x - 7 = 2x + 8'"},
+        },
+    },
+    "hanoi": {
+        "label": "Tours de Hanoï", "module": hanoi, "cls": hanoi.Hanoi,
+        "description": "Déplacer une tour de n disques vers la dernière tige, un disque à la fois, jamais un grand sur un petit.",
+        "params": {
+            "preset": {"type": "string", "enum": list(hanoi.PRESETS), "description": "instance prédéfinie"},
+            "disks": {"type": "integer", "default": 4, "description": "nombre de disques (1 à 12)"},
+            "pegs": {"type": "integer", "default": 3, "description": "nombre de tiges (3 à 5)"},
         },
     },
 }

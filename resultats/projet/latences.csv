@@ -1,0 +1,18 @@
+message,outil,statut,latence_ms,comprehension_ms
+Trouve le chemin le plus court de Chicoutimi à Gaspé,resoudre,ok,19.2,14.1
+et avec BFS ?,resoudre,ok,7.7,5.6
+Compare les stratégies sur le taquin moyen,comparer,ok,15439.2,15.5
+Exporte ça dans Excel,excel_exporter,ok,21.7,6.0
+Résous 5x - 7 = 2x + 8,resoudre,ok,7.7,5.5
+Avec 3 3 8 8 fais 24,resoudre,ok,14.9,5.6
+Tours de Hanoï à 7 disques,resoudre,ok,39.4,7.9
+L'heuristique vol_oiseau_x2 est-elle admissible ?,verifier_heuristique,ok,13.1,10.4
+Joue au morpion contre moi,partie_demarrer,ok,11.4,9.6
+5,partie_jouer,ok,53.6,3.2
+Quel est le meilleur coup au Puissance 4 après 4 4 3 ?,jeu_conseil,ok,1010.9,7.1
+Qu'est-ce que l'élagage alpha-bêta ?,connaissances,ok,48.7,7.1
+Calcule les itinéraires du fichier livraisons.xlsx,excel_itineraires,ok,36.0,7.7
+Somme des quantités par région dans ventes.xlsx,excel_calculer,ok,50.8,33.2
+Je préfère la stratégie UCS,memoire_retenir,ok,11.5,9.7
+Que sais-tu de moi ?,memoire_consulter,ok,5.2,4.0
+Quelle est la météo demain ?,hors_domaine,hors_domaine,7.1,5.8

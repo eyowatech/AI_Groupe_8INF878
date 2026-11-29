@@ -1,7 +1,7 @@
 # AUSSI — Agent Universel de Support Super Intelligent
 
-> **TP2 (jeux à deux joueurs)** : voir la section [Jeux contre un adversaire](#tp2--jeux-contre-un-adversaire)
-> et le rapport [RAPPORT_TP2.md](RAPPORT_TP2.md). Ce qui suit, jusqu'à cette section, décrit le TP1.
+> **Projet final : assistant neurosymbolique en langage naturel.** Voir [Projet final](#projet-final--assistant-neurosymbolique)
+> et le rapport [RAPPORT_PROJET.md](RAPPORT_PROJET.md). TP2 : [RAPPORT_TP2.md](RAPPORT_TP2.md). TP1 : [RAPPORT.md](RAPPORT.md).
 
 Moteur générique de résolution de problèmes par recherche dans un espace d'états.
 Un **seul** algorithme, `SEARCH(problem, strategy, mode)`, résout cinq familles de
@@ -255,3 +255,66 @@ depuis le début (aucun état caché). `python3 -m aussi outils-jeux` donne troi
 JSON Schema (`aussi_game_state`, `aussi_decide`, `aussi_play`), et `game_api.TOOLS[name](input)` les
 exécute. Un LLM peut aussi *être* un joueur : `ExternalAgent(ask)` accepte n'importe quelle fonction
 `ask(game, state) -> action`, et `play_match` refuse tout coup illégal.
+
+
+---
+
+# Projet final — assistant neurosymbolique
+
+L'utilisateur écrit en français. AUSSI comprend l'intention avec un MLP **et** des règles symboliques, vérifie
+chaque paramètre, exécute l'outil exact qui convient, puis explique le résultat. Il couvre la recherche, les jeux,
+l'apprentissage par renforcement, Excel, les questions de cours (RAG) et la mémoire.
+
+```bash
+pip install -r requirements.txt        # optionnel (numpy, openpyxl, matplotlib) ; le cœur n'a aucune dépendance
+python3 -m aussi                       # assistant web → http://127.0.0.1:8000  (aide : /aide · ancienne interface : /classique)
+python3 -m aussi chat --trace          # même assistant dans le terminal
+python3 -m aussi demander "trouve le chemin le plus court de Chicoutimi à Gaspé"
+python3 -m aussi evaluer               # ablation règles / MLP / neurosymbolique (jeux dev + test)
+python3 -m aussi experiences-projet    # évaluation + courbes Q-learning + figures → resultats/projet/
+docker build -t aussi . && docker run -p 8000:8000 aussi
+```
+
+Liens profonds pour une démonstration : `http://127.0.0.1:8000/#q=Joue au Puissance 4 contre moi`, ou
+`#demo=demande 1||demande 2&trace=1&theme=dark`.
+
+### Schémas
+
+Les schémas d'architecture sont des fichiers **Excalidraw** modifiables (ouvrir sur excalidraw.com), avec leur export PNG/SVG :
+[`docs/figures/`](docs/figures/) — architecture d'ensemble, arbitre neurosymbolique, déroulé d'une conversation.
+
+![Architecture](docs/figures/architecture_aussi.png)
+
+### Architecture de l'agent (`aussi/agent/`)
+
+| Fichier | Rôle |
+|---|---|
+| `nlu_neural.py` | MLP numpy 4096→96→(21 intentions, 12 domaines) sur n-grammes hachés, corpus synthétique, mis en cache dans `~/.aussi` |
+| `nlu_rules.py` | lexique, extraction des paramètres (villes avec fautes, équations, nombres, coups, colonnes…), contexte de conversation |
+| `neurosym.py` | arbitre : fusion sous contraintes de compatibilité, contrôle de cohérence des têtes du réseau, ambiguïté → question ou LLM contraint |
+| `tools.py` | 19 outils en liste blanche (JSON Schema) + **validation symbolique** (réparation, `NeedInfo`, `Invalid`) |
+| `orchestrator.py` | boucle agentique : garde-fous, plan multi-étapes, validation, confirmation, exécution, récupération, présentation, audit |
+| `present.py` | réponses par gabarits déterministes (aucun chiffre inventé) et cartes pour l'interface |
+| `memory.py` · `rag.py` · `excel_tools.py` · `llm.py` · `audit.py` | mémoire par utilisateur · BM25 avec citations · Excel en bac à sable · LLM optionnel (Anthropic / Ollama) · JSONL et métriques |
+| `evaluation.py` · `experiences.py` · `cli.py` | 123 demandes annotées et ablation · expériences et figures · terminal |
+
+Nouveautés du moteur :
+
+- `problems/hanoi.py` : Tours de Hanoï, avec 3 heuristiques dont une admissible non consistante ;
+- `games/othello.py` : Othello ;
+- `core/rl.py` : Q-learning générique, agent `qlearning`.
+
+### Configuration
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `AUSSI_HOME` | `~/.aussi` | mémoire, audit, modèles appris |
+| `AUSSI_FILES` | `donnees/fichiers` | bac à sable des classeurs Excel |
+| `AUSSI_LLM` | `auto` | `auto` (Anthropic si `ANTHROPIC_API_KEY`), `anthropic`, `ollama`, `aucun` |
+| `AUSSI_LLM_MODEL` | `claude-haiku-5-5` / `qwen2.5:3b-instruct-q4_K_M` | modèle du LLM optionnel |
+
+### API de l'agent
+
+`POST /api/agent/chat {message, session, user}` renvoie `{reply, cards, trace, decision, pending, suggestions}`.
+Autres routes : `GET /api/agent/status`, `GET /api/agent/metrics`, `GET /api/agent/tools`, `GET /api/agent/memory`,
+`POST /api/agent/upload`, `GET /fichiers/<nom>` et `GET /api/health`.

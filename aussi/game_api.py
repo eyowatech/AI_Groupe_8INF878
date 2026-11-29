@@ -16,6 +16,7 @@ from __future__ import annotations
 from .core import AGENT_KINDS, Game, make_agent, play_match
 from .games.connect4 import Connect4
 from .games.nim import Nim
+from .games.othello import Othello
 from .games.tictactoe import TicTacToe
 
 GAMES = {
@@ -35,6 +36,11 @@ GAMES = {
         "cls": Nim,
         "description": "Nim : retirer n objets d'un tas ; qui prend le dernier gagne. Coup = 'tas:nombre' (ex. '2:3'). Jeu SANS évaluation dédiée.",
         "params": {"piles": {"type": "string", "default": "1 3 5", "description": "tailles des tas"}},
+    },
+    "othello": {
+        "cls": Othello,
+        "description": "Othello : poser un pion qui encadre des pions adverses pour les retourner (6×6 par défaut). Coup = case 'c4', ou 'passe'.",
+        "params": {"size": {"type": "integer", "default": 6}},
     },
 }
 
